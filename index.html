@@ -105,7 +105,7 @@ section{padding:96px 0 0;scroll-margin-top:72px;position:relative}
 .pcard:hover .pcover .pci{transform:scale(1.1)}
 .pover{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#18143022);opacity:0;transition:.3s}
 .pcard:hover .pover{opacity:1}
-.pcat{position:absolute;top:12px;left:12px;background:#ffffffee;color:var(--a);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:5px 12px;border-radius:20px}
+.pcat{position:absolute;top:12px;left:12px;background:#ffffffee;color:color-mix(in srgb,var(--a) 65%,var(--ink));font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:5px 12px;border-radius:20px}
 .pbody{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
 .pbody h3{margin:0 0 8px;font-size:19px;font-weight:700}
 .pbody p{color:var(--mute);font-size:16px;margin:0 0 14px;flex:1}
@@ -114,7 +114,7 @@ section{padding:96px 0 0;scroll-margin-top:72px;position:relative}
 .pfoot{display:flex;gap:16px;font-size:13.5px;font-weight:700;flex-wrap:wrap}
 .plk{color:var(--a)}.plk:hover{text-decoration:underline}
 .plk.demo{background:var(--a);color:#fff;padding:8px 16px;border-radius:10px}.plk.demo:hover{text-decoration:none;filter:brightness(1.1)}
-.soon{color:#a09cb8;font-weight:500}
+.soon{color:#6b6580;font-weight:500}
 .psub{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:38px 0 18px;text-align:center}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px}
 .fgrid.exp{grid-template-columns:minmax(0,420px);justify-content:center}
@@ -137,8 +137,8 @@ section{padding:96px 0 0;scroll-margin-top:72px;position:relative}
 .mono{width:52px;height:34px;border-radius:7px;background:#ede9fe;color:#5b21b6;font-size:10.5px;font-weight:700;display:grid;place-items:center}
 .rname{font-weight:600}
 .rname:hover{text-decoration:underline}
-.priv{color:#a09cb8;font-size:13px}
-.privnote{display:block;font-size:11px;line-height:1.3;color:#8b86a3;margin-top:1px;white-space:nowrap}
+.priv{color:#6b6580;font-size:13px}
+.privnote{display:block;font-size:11px;line-height:1.3;color:#6b6580;margin-top:1px;white-space:nowrap}
 .ptable a{font-weight:600}
 .ptable a:hover{text-decoration:underline}
 .expnote{color:var(--mute);font-size:14px;text-align:center;margin:-8px 0 18px}
@@ -185,7 +185,7 @@ section{padding:96px 0 0;scroll-margin-top:72px;position:relative}
 .bsend{width:100%;background:var(--p);color:#fff;border:none;border-radius:12px;padding:14px;font:600 15px "Poppins",inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 24px #7c3aed45;transition:.2s}
 .bsend:hover{transform:translateY(-2px)}
 .bsend svg{stroke:#fff}
-.fstatus{font-size:13px;color:#0d9488;margin:10px 0 0;text-align:center;min-height:18px}
+.fstatus{font-size:13px;color:#0f766e;margin:10px 0 0;text-align:center;min-height:18px}
 .cinfo{display:flex;flex-direction:column;gap:14px}
 .cin{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;align-items:center;gap:16px;transition:.2s}
 .cin:hover{transform:translateY(-3px);border-color:var(--p);box-shadow:0 14px 28px #18143010}
@@ -218,11 +218,14 @@ nav ul a:hover{color:var(--ink);border-color:var(--ink)}
 .feat svg,.cin .ii svg,.connect .cic svg,.fsoc svg{stroke:var(--mute)}
 .feat:hover,.cin:hover{border-color:var(--ink)}
 .connect .cic:hover,.fsoc a:hover{background:var(--ink);border-color:var(--ink)}
-.fbtn:hover{border-color:var(--ink);color:var(--ink)}.fbtn.on{background:var(--ink);border-color:var(--ink);box-shadow:none}
+.connect .cic:hover svg,.fsoc a:hover svg,.connect .cic:focus-visible svg,.fsoc a:focus-visible svg{stroke:#fff}
+.connect .cic:hover img,.fsoc a:hover img,.connect .cic:focus-visible img,.fsoc a:focus-visible img{filter:brightness(0) invert(1)}
+.fbtn:hover{border-color:var(--ink);color:var(--ink)}.fbtn.on,.fbtn.on:hover,.fbtn.on:focus,.fbtn.on:active{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:none}
 .ex .dot{border-color:var(--ink)!important}.ex .etag{background:#18143012!important;color:var(--ink)!important}
 #toTop{background:var(--ink);box-shadow:0 10px 24px #18143040}
 .cform input:focus,.cform textarea:focus{border-color:var(--p)}
 .hire,.bsend{background:var(--p)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (max-width:780px){
   .ptablewrap{overflow:visible;padding:4px 10px}
   .ptable thead{display:none}
