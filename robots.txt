@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ahmedsaakr2007-arch.github.io/sitemap.xml
