@@ -282,7 +282,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <button class="navtoggle" id="navtoggle" type="button" aria-expanded="false" aria-controls="navmenu" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><a class="hire" href="https://wa.me/201023596890?text=Hi%20Ahmed%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">Hire Me</a></div></nav>
 <header class="hero" id="Home"><div class="glow g1"></div><div class="glow g2"></div>
 <div class="wrap herog">
-<div class="pframe reveal"><img decoding="async" fetchpriority="high" width="640" height="640" src="assets/img/hero-inline-1.webp" alt="Ahmed Sakr"><div class="fchip fc1">Python + C++ + Flutter</div><div class="fchip fc2">36 projects</div></div>
+<div class="pframe reveal"><img decoding="async" fetchpriority="high" width="640" height="640" src="assets/img/hero-inline-1.webp" alt="Ahmed Sakr"><div class="fchip fc1">Python + C++ + Flutter</div><div class="fchip fc2" id="heroprojects">39 projects</div></div>
 <div>
 <span class="badge-work"><i></i>Available for Work</span>
 <h1 class="hero-name"><span class="w1"><span style="animation-delay:0ms">A</span><span style="animation-delay:55ms">h</span><span style="animation-delay:110ms">m</span><span style="animation-delay:165ms">e</span><span style="animation-delay:220ms">d</span></span> <span class="w2"><span style="animation-delay:275ms">S</span><span style="animation-delay:330ms">a</span><span style="animation-delay:385ms">k</span><span style="animation-delay:440ms">r</span></span></h1>
@@ -470,6 +470,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   if(pc)pc.textContent='Websites, back-end systems, apps and C++ tools. '+ns+' of the '+total+' have source code on GitHub and '+nd+' have a live demo.';
   var ex=document.getElementById('exprojects');
   if(ex)ex.textContent=total+' projects built';
+  var hp=document.getElementById('heroprojects');
+  if(hp)hp.textContent=total+' projects';
 })();
 window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('done')},350)});
 const io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
