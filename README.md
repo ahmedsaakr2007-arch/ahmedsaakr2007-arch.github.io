@@ -22,7 +22,4 @@ Open `index.html` in a browser, or serve the folder:
 - The counters and the sentences that count projects are part of the page; when a project is added or removed they are updated with it.
 - The page works without JavaScript: the sections are visible and the counters show their real numbers. It also honours the reduced-motion setting.
 - Each card and each table row links to the project's source repository, and to the live demo where there is one.
-
-## Licence
-
-MIT, in [LICENSE](LICENSE). The portrait is Ahmed Sakr's own, and the project screenshots are of his own projects.
+- The portrait is Ahmed Sakr's own, and the project screenshots are of his own projects.
