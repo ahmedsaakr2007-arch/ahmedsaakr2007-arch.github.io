@@ -24,11 +24,13 @@
 <style>
 :root{--bg:#f7f6ff;--card:#fff;--ink:#181430;--mute:#55516e;--line:#e7e4f5;--p:#7c3aed;--cy:#0891b2;--o:#ff7a59}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+body{margin:0;font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1140px;margin:0 auto;padding:0 22px;position:relative}
 #loader{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;align-items:center;justify-content:center;transition:opacity .5s,visibility .5s}
 #loader.done{opacity:0;visibility:hidden}
+@keyframes loaderout{to{opacity:0;visibility:hidden}}
+#loader{animation:loaderout .6s ease 1.2s forwards}
 #loader b{font-size:30px;font-weight:800;animation:lp 1s ease-in-out infinite alternate}
 #loader b i{color:var(--p);font-style:normal}
 @keyframes lp{from{opacity:.35;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
@@ -71,7 +73,7 @@ nav ul a{padding:6px 2px;border-bottom:2px solid transparent;transition:.2s}nav 
 .hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
 .hstat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:0 6px 16px #1814300d}
 .hstat b{display:block;font-size:24px;font-weight:800;line-height:1.15}
-.hstat span{font-size:11.5px;color:var(--mute);font-weight:500}
+.hstat span{font-size:12px;color:var(--mute);font-weight:500}
 .connect{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .connect h5{margin:0;font-size:14px;color:var(--mute);font-weight:600}
 .connect .cic{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:.2s;box-shadow:0 4px 12px #18143010}
@@ -91,9 +93,10 @@ section{padding:96px 0 0;scroll-margin-top:72px;position:relative}
 .sec-h h2 span{color:var(--p)}
 .sec-h p{color:var(--mute);max-width:640px;margin:0 auto;font-size:16px}
 .aboutg{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center}
+.aboutg>*{min-width:0}
 .aboutg h3.big{font-size:clamp(24px,3vw,32px);margin:0 0 14px;font-weight:700}.aboutg h3.big span{color:var(--p)}
 .about-text{color:var(--mute);font-size:16px;margin:0 0 20px}
-.feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin-bottom:22px}
 .feat{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:500;transition:.2s}
 .feat:hover{border-color:var(--p);transform:translateY(-2px)}
 .feat svg{flex:none}
@@ -112,7 +115,7 @@ section{padding:96px 0 0;scroll-margin-top:72px;position:relative}
 .tline{height:4px;border-radius:4px;background:var(--bg);margin:0 14px 8px;overflow:hidden}
 .tline div{height:100%;width:100%;border-radius:4px;background:linear-gradient(90deg,transparent,var(--clr))}
 .tcat{margin:0;font-size:12px;color:var(--mute)}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:22px}
 .pcard{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.28s;display:flex;flex-direction:column}
 .pcard:hover{transform:translateY(-7px);box-shadow:0 24px 48px #18143016;border-color:var(--a)}
 .pmedia{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--bg)}
@@ -123,18 +126,18 @@ section{padding:96px 0 0;scroll-margin-top:72px;position:relative}
 .pcard:hover .pcover .pci{transform:scale(1.1)}
 .pover{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#18143022);opacity:0;transition:.3s}
 .pcard:hover .pover{opacity:1}
-.pcat{position:absolute;top:12px;left:12px;background:#ffffffee;color:color-mix(in srgb,var(--a) 65%,var(--ink));font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:5px 12px;border-radius:20px}
+.pcat{position:absolute;top:12px;left:12px;background:#ffffffee;color:color-mix(in srgb,var(--a) 65%,var(--ink));font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:5px 12px;border-radius:20px}
 .pbody{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
 .pbody h3{margin:0 0 8px;font-size:19px;font-weight:700}
 .pbody p{color:var(--mute);font-size:16px;margin:0 0 14px;flex:1}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-.tags span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 11px;font-size:11.5px;font-weight:600;color:var(--mute)}
+.tags span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 11px;font-size:12px;font-weight:600;color:var(--mute)}
 .pfoot{display:flex;gap:16px;font-size:13.5px;font-weight:700;flex-wrap:wrap}
 .plk{color:color-mix(in srgb,var(--a) 65%,var(--ink))}.plk:hover{text-decoration:underline}
 .plk.demo{background:var(--a);color:var(--bfg,#fff);padding:8px 16px;border-radius:10px}.plk.demo:hover{text-decoration:none;filter:brightness(1.1)}
 .soon{color:#6b6580;font-weight:500}
 .psub{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:38px 0 18px;text-align:center}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:22px}
 .fgrid.exp{grid-template-columns:minmax(0,420px);justify-content:center}
 .pcard:target{outline:3px solid var(--p);outline-offset:4px}
 .pitch{color:var(--mute);font-size:16px;max-width:540px;margin:0 0 16px}
@@ -145,18 +148,18 @@ section{padding:96px 0 0;scroll-margin-top:72px;position:relative}
 .anch{color:inherit}
 .ptablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 6px}
 .ptable{width:100%;border-collapse:collapse;font-size:14px}
-.ptable th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);padding:12px;border-bottom:1px solid var(--line)}
+.ptable th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);padding:12px;border-bottom:1px solid var(--line)}
 .ptable td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
 .ptable th:nth-child(3),.ptable td:nth-child(3){white-space:nowrap;min-width:104px}
 .ptable tr:last-child td{border-bottom:0}
 .ptable tr:target td{background:#f3efff}
 .rth{width:52px;height:34px;object-fit:cover;border-radius:7px;display:block;background:var(--bg)}
-.rth.noimg{display:grid;place-items:center;text-align:center;font-size:8.5px;line-height:1.12;font-weight:700;letter-spacing:.01em;color:#6b6580;background:transparent;border:1px dashed #c9c4dd;padding:1px}
-.mono{width:52px;height:34px;border-radius:7px;background:#ede9fe;color:#5b21b6;font-size:10.5px;font-weight:700;display:grid;place-items:center}
+.rth.noimg{display:grid;place-items:center;text-align:center;font-size:12px;line-height:1.05;font-weight:700;letter-spacing:.01em;color:#6b6580;background:transparent;border:1px dashed #c9c4dd;padding:1px}
+.mono{width:52px;height:34px;border-radius:7px;background:#ede9fe;color:#5b21b6;font-size:12px;font-weight:700;display:grid;place-items:center}
 .rname{font-weight:600}
 .rname:hover{text-decoration:underline}
 .priv{color:#6b6580;font-size:13px}
-.privnote{display:block;font-size:11px;line-height:1.3;color:#6b6580;margin-top:1px;white-space:nowrap}
+.privnote{display:block;font-size:12px;line-height:1.3;color:#6b6580;margin-top:1px;white-space:nowrap}
 .ptable a{font-weight:600}
 .ptable a:hover{text-decoration:underline}
 .expnote{color:var(--mute);font-size:14px;text-align:center;margin:-8px 0 18px}
@@ -168,7 +171,7 @@ section{padding:96px 0 0;scroll-margin-top:72px;position:relative}
 .howg b{display:block;margin-bottom:6px}
 .howg p{color:var(--mute);font-size:14.5px;margin:0}
 @media(max-width:900px){.howg{grid-template-columns:1fr}}
-.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:22px}
 .scard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;transition:.28s}
 .scard:hover{transform:translateY(-7px);box-shadow:0 24px 48px #18143014;border-color:var(--a)}
 .sic{width:56px;height:56px;border-radius:16px;background:color-mix(in srgb,var(--a) 85%,var(--ink));display:flex;align-items:center;justify-content:center;margin-bottom:18px;box-shadow:0 10px 22px color-mix(in srgb,var(--a) 35%,transparent)}
@@ -190,7 +193,7 @@ section{padding:96px 0 0;scroll-margin-top:72px;position:relative}
 .ext{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 24px;flex:1;transition:.25s}
 .ext:hover{transform:translateY(-3px);box-shadow:0 14px 28px #18143010}
 .ext h3{margin:0 0 6px;font-size:18px;font-weight:700}.ext p{margin:0;color:var(--mute);font-size:16px}
-.etag{display:inline-block;border-radius:20px;padding:4px 13px;font-size:11.5px;font-weight:700;margin-bottom:8px;text-transform:uppercase;letter-spacing:.8px}
+.etag{display:inline-block;border-radius:20px;padding:4px 13px;font-size:12px;font-weight:700;margin-bottom:8px;text-transform:uppercase;letter-spacing:.8px}
 .cgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}
 .cform{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}
 .cform label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
@@ -210,7 +213,7 @@ section{padding:96px 0 0;scroll-margin-top:72px;position:relative}
 .cin:hover{transform:translateY(-3px);border-color:var(--p);box-shadow:0 14px 28px #18143010}
 .cin .ii{width:46px;height:46px;border-radius:12px;background:#ede9fe;display:flex;align-items:center;justify-content:center;flex:none}
 .cin .ii img{width:22px;height:22px}
-.cin small{display:block;color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.cin small{display:block;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:600}
 .cin b{font-size:14.5px;word-break:break-all;font-weight:600}
 footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 30px;text-align:center}
 .fbrand{font-size:22px;font-weight:800}.fbrand i{color:var(--p);font-style:normal}
@@ -275,7 +278,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   nav.navopen ul li:first-child{border-top:0}
   nav.navopen ul a{display:block;padding:14px 2px}
 }
-</style></head><body>
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .hero-name span{animation:none!important;opacity:1!important;transform:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  #loader{display:none}
+}
+
+@media(max-width:480px){
+  .pframe{width:min(260px,calc(100% - 48px))}
+}
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}#loader{display:none!important}.snum{opacity:1!important}</style></noscript></head><body>
 <div id="loader"><b>Ahmed<i>.</i>Sakr</b></div>
 <nav><div class="wrap"><a class="logo" href="#Home">Ahmed<i>.</i>Sakr</a>
 <ul id="navmenu"><li><a href="#Home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#services">Services</a></li><li><a href="#Experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
@@ -288,14 +304,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <h1 class="hero-name"><span class="w1"><span style="animation-delay:0ms">A</span><span style="animation-delay:55ms">h</span><span style="animation-delay:110ms">m</span><span style="animation-delay:165ms">e</span><span style="animation-delay:220ms">d</span></span> <span class="w2"><span style="animation-delay:275ms">S</span><span style="animation-delay:330ms">a</span><span style="animation-delay:385ms">k</span><span style="animation-delay:440ms">r</span></span></h1>
 <p class="role">Software Developer</p>
 <p class="pitch">I build modern, responsive and high-performance websites, Python back-end systems, desktop apps and C++ tools with clean code and attention to every detail.</p>
-<h3 class="typed"><span class="t1">Creating:</span> <span class="t2" id="tw"></span><span class="caret">|</span></h3>
+<h3 class="typed"><span class="t1">Creating:</span> <span class="t2" id="tw">responsive websites</span><span class="caret">|</span></h3>
 <div class="hbtns"><a class="btn pr" href="#projects">See the work</a><a class="btn ol" href="https://wa.me/201023596890?text=Hi%20Ahmed%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">Hire Me</a></div>
-<div class="hstats"><div class="hstat"><b class="snum" data-n="25" style="color:#b45309">0</b><span>Python Projects</span></div><div class="hstat"><b class="snum" data-n="5" style="color:#2563eb">0</b><span>C++ Tools</span></div><div class="hstat"><b class="snum" data-n="9" style="color:#db2777">0</b><span>Other Projects</span></div><div class="hstat"><b class="snum" data-n="39" style="color:#7c3aed">0</b><span>All Projects</span></div></div>
+<div class="hstats"><div class="hstat"><b class="snum" data-n="25" style="color:#b45309">25</b><span>Python Projects</span></div><div class="hstat"><b class="snum" data-n="5" style="color:#2563eb">5</b><span>C++ Tools</span></div><div class="hstat"><b class="snum" data-n="9" style="color:#db2777">9</b><span>Other Projects</span></div><div class="hstat"><b class="snum" data-n="39" style="color:#7c3aed">39</b><span>All Projects</span></div></div>
 <div class="connect"><h5>Let's Connect :</h5>
 <a class="cic" href="https://wa.me/201023596890" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55516e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z" /></svg></a>
 <a class="cic" href="https://www.linkedin.com/in/ahmed-sakr-b8b1473a2" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn"></a>
 <a class="cic" href="https://github.com/ahmedsaakr2007-arch" target="_blank" rel="noopener" aria-label="GitHub"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"></a>
-<a class="cic" href="mailto:asmaasakr1786@gmail.com" aria-label="Email"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg></a></div>
+<a class="cic" href="mailto:ahmedsaakr2007@gmail.com" aria-label="Email"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg></a></div>
 </div></div>
 <div class="scrolldown"><a href="#about"><span>Scroll</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></a></div>
 </header>
@@ -316,7 +332,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <div class="pframe reveal" style="--d:120ms"><img decoding="async" fetchpriority="high" width="640" height="640" src="assets/img/hero-inline-2.webp" alt="Ahmed Sakr"><div class="fchip fc1">Websites + Back-end</div><div class="fchip fc2">NTI / ITI trained</div></div>
 </div></section>
 <section id="skills"><div class="sec-h reveal"><span class="eyebrow"><i></i>My Stack</span><h2><span>My</span> Tech <span>Stack</span></h2><p>Technologies I use to build fast, scalable and responsive applications.</p></div>
-<div class="fbtns reveal"><button class="fbtn on" data-f="All" data-kind="t">All</button><button class="fbtn" data-f="Languages" data-kind="t">Languages</button><button class="fbtn" data-f="Frameworks" data-kind="t">Frameworks</button><button class="fbtn" data-f="Database" data-kind="t">Database</button><button class="fbtn" data-f="Tools" data-kind="t">Tools</button></div>
+<div class="fbtns reveal"><button class="fbtn on" data-f="All" data-kind="t" aria-pressed="true">All</button><button class="fbtn" data-f="Languages" data-kind="t" aria-pressed="false">Languages</button><button class="fbtn" data-f="Frameworks" data-kind="t" aria-pressed="false">Frameworks</button><button class="fbtn" data-f="Database" data-kind="t" aria-pressed="false">Database</button><button class="fbtn" data-f="Tools" data-kind="t" aria-pressed="false">Tools</button></div>
 <div class="tgrid" id="tgrid">
 <div class="ttile reveal" data-c="Languages" style="--clr:#3776ab"><div class="tic"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"></div><p class="tname">Python</p><div class="tline"><div></div></div><p class="tcat">Languages</p></div>
 <div class="ttile reveal" data-c="Languages" style="--clr:#00599c"><div class="tic"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++"></div><p class="tname">C++</p><div class="tline"><div></div></div><p class="tcat">Languages</p></div>
@@ -343,7 +359,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <article class="pcard reveal" id="project-sawt" style="--a:#db2777;--d:0ms"><div class="pmedia"><img width="720" height="405" class="pimg" loading="lazy" decoding="async" src="assets/img/pimg-Sawt.webp" alt="screenshot"><div class="pover"></div><span class="pcat">App</span></div><div class="pbody"><h3><a class="anch" href="#project-sawt">Sawt</a></h3><p class="pcase"><b>Needed:</b> A chat for blind users: nothing on the screen can be assumed to be seen.</p><p class="pcase"><b>Built:</b> Flask app where every screen is read aloud, messages are dictated, and pictures are described in words.</p><p class="pcase"><b>The hard part:</b> Keeping the whole conversation usable by voice alone, in Arabic and English.</p><div class="tags"><span>Python</span><span>Flask</span><span>SQLite</span><span>JavaScript</span></div><div class="pfoot"><a class="plk" href="https://github.com/ahmedsaakr2007-arch/Sawt" target="_blank" rel="noopener">Source code &#8599;</a></div></div></article>
 </div>
 <h3 class="psub reveal" id="allprojects">All projects</h3>
-<div class="fbtns reveal"><button class="fbtn on" data-f="All" data-kind="p">All</button><button class="fbtn" data-f="Website" data-kind="p">Website</button><button class="fbtn" data-f="Back-end" data-kind="p">Back-end</button><button class="fbtn" data-f="App" data-kind="p">Apps</button><button class="fbtn" data-f="C++" data-kind="p">C++</button></div>
+<div class="fbtns reveal"><button class="fbtn on" data-f="All" data-kind="p" aria-pressed="true">All</button><button class="fbtn" data-f="Website" data-kind="p" aria-pressed="false">Website</button><button class="fbtn" data-f="Back-end" data-kind="p" aria-pressed="false">Back-end</button><button class="fbtn" data-f="App" data-kind="p" aria-pressed="false">Apps</button><button class="fbtn" data-f="C++" data-kind="p" aria-pressed="false">C++</button></div>
 <div class="ptablewrap reveal"><table class="ptable"><thead><tr><th></th><th>Project</th><th>Kind</th><th>Language</th><th>Description</th><th>Link</th></tr></thead><tbody id="prows">
 <tr data-c="Website" data-row="olive-ember"><td><img width="156" height="102" class="rth" loading="lazy" decoding="async" src="assets/img/rth-inline-6.webp" alt="Olive &amp; Ember Cafe screenshot"></td><td><a class="rname" href="#project-olive-ember">Olive &amp; Ember Cafe</a></td><td>Website</td><td>HTML, CSS</td><td class="pdesc">Responsive one-page cafe website: menu, our story, reviews and table booking.</td><td><a href="https://github.com/ahmedsaakr2007-arch/site-cafe" target="_blank" rel="noopener">Source &#8599;</a></td></tr>
 <tr data-c="Website" data-row="zaytoon"><td><img width="156" height="102" class="rth" loading="lazy" decoding="async" src="assets/img/rth-cafe-ar.webp" alt=""></td><td><a class="rname" href="#project-zaytoon">Zaytoon wa Jamr Cafe (Arabic)</a></td><td>Website</td><td>HTML, CSS</td><td class="pdesc">Arabic right-to-left cafe and bakery landing page template: menu, story, reviews and booking. Ready-made product.</td><td><a href="https://github.com/ahmedsakr-ai/sample-websites/tree/main/cafe-ar" target="_blank" rel="noopener">Source &#8599;</a></td></tr>
@@ -380,7 +396,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <tr id="project-libtrack" data-c="C++"><td><img width="156" height="102" class="rth" loading="lazy" decoding="async" src="assets/img/rth-LibTrack.webp" alt=""></td><td><a class="rname" href="#project-libtrack">LibTrack</a></td><td>C++</td><td>C++17</td><td class="pdesc">Console library system: catalog, borrow and return with due dates, overdue report.</td><td><a href="https://github.com/ahmedsaakr2007-arch/LibTrack" target="_blank" rel="noopener">Source &#8599;</a></td></tr>
 <tr id="project-taskcli" data-c="C++"><td><img width="156" height="102" class="rth" loading="lazy" decoding="async" src="assets/img/rth-TaskCLI.webp" alt=""></td><td><a class="rname" href="#project-taskcli">TaskCLI</a></td><td>C++</td><td>C++17</td><td class="pdesc">Console task manager: priorities, due dates, sorted open list, saved to file.</td><td><a href="https://github.com/ahmedsaakr2007-arch/TaskCLI" target="_blank" rel="noopener">Source &#8599;</a></td></tr>
 <tr id="project-xobot" data-c="C++"><td><img width="156" height="102" class="rth" loading="lazy" decoding="async" src="assets/img/rth-XOBot.webp" alt=""></td><td><a class="rname" href="#project-xobot">XOBot</a></td><td>C++</td><td>C++17</td><td class="pdesc">Tic-tac-toe against an unbeatable minimax AI or a friend, with board display.</td><td><a href="https://github.com/ahmedsaakr2007-arch/XOBot" target="_blank" rel="noopener">Source &#8599;</a></td></tr>
-<tr id="project-landing-clinic" data-c="Website" data-row="landing-clinic"><td><img width="156" height="102" class="rth" loading="lazy" decoding="async" src="assets/img/rth-landing-clinic.webp" alt=""></td><td><a class="rname" href="#project-landing-clinic">Clinic landing page (Arabic)</a></td><td>Website</td><td>HTML, CSS, JS</td><td class="pdesc">Arabic landing page concept for a fictional clinic: six specialties, sample prices, booking preview.</td><td><a href="https://github.com/ahmedsaakr2007-arch/landing-samples" target="_blank" rel="noopener">Source &#8599;</a></td></tr><tr id="project-gunship-night-run" data-c="App"><td><img width="156" height="102" class="rth" loading="lazy" decoding="async" src="assets/img/rth-inline-11.webp" alt=""></td><td><a class="rname" href="#project-gunship-night-run">Rotor Sun</a></td><td>App</td><td>HTML, JS, three.js</td><td class="pdesc">Browser gunship game over a desert airbase: three rounds against a three-minute clock, two licensed aircraft, the Apache and the Mi-24 Hind, real damage on what you hit, and in-game currency only. Touch on a phone, keyboard and mouse on a desktop.</td><td><a href="https://ahmedsaakr2007-arch.github.io/gunship-night-run/" target="_blank" rel="noopener">Play &#8599;</a> &middot; <a href="https://github.com/ahmedsaakr2007-arch/gunship-night-run" target="_blank" rel="noopener">Source &#8599;</a></td></tr></tbody></table></div>
+<tr data-c="Website" data-row="landing-clinic"><td><img width="156" height="102" class="rth" loading="lazy" decoding="async" src="assets/img/rth-landing-clinic.webp" alt=""></td><td><a class="rname" href="#project-landing-clinic">Clinic landing page (Arabic)</a></td><td>Website</td><td>HTML, CSS, JS</td><td class="pdesc">Arabic landing page concept for a fictional clinic: six specialties, sample prices, booking preview.</td><td><a href="https://github.com/ahmedsaakr2007-arch/landing-samples" target="_blank" rel="noopener">Source &#8599;</a></td></tr><tr id="project-gunship-night-run" data-c="App"><td><img width="156" height="102" class="rth" loading="lazy" decoding="async" src="assets/img/rth-inline-11.webp" alt=""></td><td><a class="rname" href="#project-gunship-night-run">Rotor Sun</a></td><td>App</td><td>HTML, JS, three.js</td><td class="pdesc">Browser gunship game over a desert airbase: three rounds against a three-minute clock, two licensed aircraft, the Apache and the Mi-24 Hind, real damage on what you hit, and in-game currency only. Touch on a phone, keyboard and mouse on a desktop.</td><td><a href="https://ahmedsaakr2007-arch.github.io/gunship-night-run/" target="_blank" rel="noopener">Play &#8599;</a> &middot; <a href="https://github.com/ahmedsaakr2007-arch/gunship-night-run" target="_blank" rel="noopener">Source &#8599;</a></td></tr></tbody></table></div>
 <h3 class="psub reveal">Experiments</h3>
 <p class="expnote reveal">Fan demo, made for fun.</p>
 <div class="fgrid exp">
@@ -402,7 +418,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <div><b>3. Files and handover</b><p>You get the source files and the site deployed where you want it.</p></div>
 </div></div></section>
 <section id="Experience"><div class="sec-h reveal"><span class="eyebrow"><i></i>Journey</span><h2>Experience <span>&amp;</span> Achievements</h2><p>A quick overview of my journey, projects and training as a developer.</p></div>
-<div class="statgrid"><div class="sbox reveal" style="--d:0ms"><div class="sic2" style="background:#b45309"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/></svg></div><p class="snum" data-n="25" style="color:#b45309">0</p><p class="slab">Python Projects</p></div><div class="sbox reveal" style="--d:100ms"><div class="sic2" style="background:#2563eb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><polyline points="7 9 10 12 7 15"/><line x1="12" y1="15" x2="17" y2="15"/></svg></div><p class="snum" data-n="5" style="color:#2563eb">0</p><p class="slab">C++ Tools</p></div><div class="sbox reveal" style="--d:200ms"><div class="sic2" style="background:#db2777"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="10" y1="18" x2="14" y2="18"/></svg></div><p class="snum" data-n="9" style="color:#db2777">0</p><p class="slab">Other Projects</p></div><div class="sbox reveal" style="--d:300ms"><div class="sic2" style="background:#7c3aed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><p class="snum" data-n="39" style="color:#7c3aed">0</p><p class="slab">All Projects</p></div></div>
+<div class="statgrid"><div class="sbox reveal" style="--d:0ms"><div class="sic2" style="background:#b45309"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/></svg></div><p class="snum" data-n="25" style="color:#b45309">25</p><p class="slab">Python Projects</p></div><div class="sbox reveal" style="--d:100ms"><div class="sic2" style="background:#2563eb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><polyline points="7 9 10 12 7 15"/><line x1="12" y1="15" x2="17" y2="15"/></svg></div><p class="snum" data-n="5" style="color:#2563eb">5</p><p class="slab">C++ Tools</p></div><div class="sbox reveal" style="--d:200ms"><div class="sic2" style="background:#db2777"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="10" y1="18" x2="14" y2="18"/></svg></div><p class="snum" data-n="9" style="color:#db2777">9</p><p class="slab">Other Projects</p></div><div class="sbox reveal" style="--d:300ms"><div class="sic2" style="background:#7c3aed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><p class="snum" data-n="39" style="color:#7c3aed">39</p><p class="slab">All Projects</p></div></div>
 <p class="splitline reveal" id="splitline">39 projects built &middot; 34 with source code on GitHub &middot; 8 with a live demo.</p>
 <div class="exw"><div class="ex reveal" style="--d:0ms"><div class="dot" style="border-color:#7c3aed"></div><div class="ext"><span class="etag" style="background:#7c3aed1a;color:#7c3aed">Education</span><h3>Computers and Information student</h3><p>Faculty of Computers and Information, Benha University. Studying software engineering, databases and programming fundamentals.</p></div></div><div class="ex reveal" style="--d:80ms"><div class="dot" style="border-color:#ff7a59"></div><div class="ext"><span class="etag" style="background:#ff7a591a;color:#ff7a59">Training</span><h3>Hands-on training</h3><p>Practical training programs at NTI and ITI: web development and applied software projects.</p></div></div><div class="ex reveal" style="--d:160ms"><div class="dot" style="border-color:#2563eb"></div><div class="ext"><span class="etag" style="background:#2563eb1a;color:#2563eb">Portfolio</span><h3 id="exprojects">39 projects built</h3><p id="exprojectsdesc">Websites, back-end systems, desktop apps and C++ tools: 34 with source code on GitHub, 8 with a live demo.</p></div></div></div></section>
 <section id="contact"><div class="sec-h reveal"><span class="eyebrow"><i></i>Get In Touch</span><h2><span>Let's</span> Build <span>Something</span></h2><p>Have an idea or a project that needs a developer? Send a message and let's talk.</p></div>
@@ -416,7 +432,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <p class="fstatus" id="fstatus"></p>
 </form></div>
 <div class="cinfo">
-<a class="cin reveal" href="mailto:asmaasakr1786@gmail.com"><span class="ii"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg></span><span><small>Email</small><b>asmaasakr1786@gmail.com</b></span></a>
+<a class="cin reveal" href="mailto:ahmedsaakr2007@gmail.com"><span class="ii"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg></span><span><small>Email</small><b>ahmedsaakr2007@gmail.com</b></span></a>
 <a class="cin reveal" style="--d:80ms" href="https://wa.me/201023596890" target="_blank" rel="noopener"><span class="ii"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><span><small>Phone / WhatsApp</small><b>+20 102 359 6890</b></span></a>
 <a class="cin reveal" style="--d:160ms" href="https://www.linkedin.com/in/ahmed-sakr-b8b1473a2" target="_blank" rel="noopener"><span class="ii"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn"></span><span><small>LinkedIn</small><b>Ahmed Sakr</b></span></a>
 <a class="cin reveal" style="--d:240ms" href="https://github.com/ahmedsaakr2007-arch" target="_blank" rel="noopener"><span class="ii"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"></span><span><small>GitHub</small><b>ahmedsaakr2007-arch</b></span></a>
@@ -429,7 +445,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <a href="https://wa.me/201023596890" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55516e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z" /></svg></a>
 <a href="https://www.linkedin.com/in/ahmed-sakr-b8b1473a2" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn"></a>
 <a href="https://github.com/ahmedsaakr2007-arch" target="_blank" rel="noopener" aria-label="GitHub"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"></a>
-<a href="mailto:asmaasakr1786@gmail.com" aria-label="Email"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg></a></div>
+<a href="mailto:ahmedsaakr2007@gmail.com" aria-label="Email"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg></a></div>
 <p class="fcopy">&copy; 2026 | Designed &amp; Developed by <span>Ahmed Sakr</span></p>
 </div></footer>
 <button id="toTop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
@@ -481,16 +497,25 @@ document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
 const io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){const el=e.target,n=+el.dataset.n,st=performance.now(),dur=1300;
 function step(t){const p=Math.min((t-st)/dur,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);else el.textContent=n}
 requestAnimationFrame(step);io2.unobserve(el)}})},{threshold:.4});
-document.querySelectorAll('.snum').forEach(function(e){io2.observe(e)});
+var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(RM){
+  document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')});
+  document.getElementById('loader').classList.add('done');
+}else{
+  document.querySelectorAll('.snum').forEach(function(e){e.textContent='0'});
+  document.querySelectorAll('.snum').forEach(function(e){io2.observe(e)});
+}
+const RMQ=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const words=["responsive websites","back-end systems","desktop apps","C++ tools","chat applications"],tw=document.getElementById('tw');let wi=0,ci=0,del=false;
+if(!RMQ){
 (function tick(){const w=words[wi];ci+=del?-1:1;tw.textContent=w.slice(0,ci);let t=del?42:82;
 if(!del&&ci===w.length){t=1600;del=true}else if(del&&ci===0){del=false;wi=(wi+1)%words.length;t=350}
-setTimeout(tick,t)})();
+setTimeout(tick,t)})();}
 function filt(kind,f){const grid=document.getElementById(kind==='p'?'prows':'tgrid');
 grid.querySelectorAll('[data-c]').forEach(function(c){c.style.display=(f==='All'||c.dataset.c===f)?'':'none'})}
 document.querySelectorAll('.fbtn').forEach(function(b){b.onclick=function(){const k=b.dataset.kind;
-document.querySelectorAll('.fbtn[data-kind="'+k+'"]').forEach(function(x){x.classList.remove('on')});
-b.classList.add('on');filt(k,b.dataset.f)}});
+document.querySelectorAll('.fbtn[data-kind="'+k+'"]').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});
+b.classList.add('on');b.setAttribute('aria-pressed','true');filt(k,b.dataset.f)}});
 const toTop=document.getElementById('toTop');
 window.addEventListener('scroll',function(){toTop.classList.toggle('show',window.scrollY>500)});
 toTop.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
