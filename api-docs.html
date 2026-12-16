@@ -1,0 +1,2155 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API reference | Ahmed Sakr</title>
+<meta name="description" content="Reference pages for five FastAPI services by Ahmed Sakr: the endpoints each one publishes, and real requests and responses captured by running it.">
+<link rel="canonical" href="https://ahmedsaakr2007-arch.github.io/api-docs.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f6ff;--card:#fff;--ink:#181430;--mute:#55516e;--line:#e7e4f5;--p:#7c3aed;--cy:#0891b2}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+.skip{position:absolute;left:-9999px;top:0;background:#181430;color:#fff;padding:10px 16px;z-index:9}
+.skip:focus{left:12px;top:12px}
+.top{border-bottom:1px solid var(--line);background:rgba(255,255,255,.7);position:sticky;top:0;backdrop-filter:blur(8px);z-index:5}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 22px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.15rem;text-decoration:none} .brand span{color:var(--p)}
+.back{font-size:.9rem;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:#fff}
+.back:hover,.back:focus{border-color:var(--p);color:var(--p)}
+h1{font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.15;margin:44px 0 12px;letter-spacing:-.02em}
+.lede{font-size:1.06rem;color:var(--mute);max-width:70ch;margin:0 0 10px}
+.fact{font-size:.92rem;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:16px 0 26px}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:0 0 34px}
+nav.toc h2{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+nav.toc ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+nav.toc a{text-decoration:none;font-weight:600;color:var(--p)}
+nav.toc a:hover,nav.toc a:focus{text-decoration:underline}
+.n{color:var(--mute);font-size:.82rem;font-weight:400}
+.api{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 26px 30px;margin:0 0 28px;scroll-margin-top:90px}
+.api h2{margin:0 0 8px;font-size:1.5rem;letter-spacing:-.01em}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.meta span{font-size:.78rem;background:#f3f0ff;color:#4c1d95;border-radius:999px;padding:4px 10px;font-weight:600}
+.what{color:var(--mute);margin:0 0 18px;max-width:72ch}
+h3{font-size:1rem;margin:22px 0 8px;letter-spacing:.01em}
+.sub{color:var(--mute);font-size:.9rem;margin:0 0 14px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:#faf9ff;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+tbody tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:#f5f3ff;border-radius:6px;padding:1px 5px;word-break:break-word}
+.m{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.74rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;color:#fff;background:#55516e}
+.m-get{background:#0e7490} .m-post{background:#15803d} .m-put{background:#b45309} .m-patch{background:#6d28d9} .m-delete{background:#b91c1c}
+.run{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.ex{border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px;background:#fdfcff}
+.cap{font-weight:600;margin:0 0 8px}
+.call{margin:0 0 8px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+pre{margin:0 0 10px;background:#12102a;color:#e9e7ff;border-radius:10px;padding:12px 14px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.83rem;line-height:1.5}
+pre.req{background:#241f4d}
+.status{margin:0 0 8px}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-size:.82rem;border-radius:6px;padding:2px 8px;color:#fff}
+.s2{background:#15803d} .s3{background:#0e7490} .s4{background:#b45309}
+.hdrs{margin:0 0 8px;display:flex;gap:8px;flex-wrap:wrap}
+.nobody{margin:0 0 10px;color:var(--mute);font-size:.9rem}
+.note{margin:0;color:var(--mute);font-size:.85rem;font-style:italic}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--p)}
+pre.spec{max-height:420px;margin-top:12px}
+footer{border-top:1px solid var(--line);margin-top:20px;padding:24px 0 40px;color:var(--mute);font-size:.9rem}
+footer a{color:var(--p);font-weight:600}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="/">Ahmed<span>.</span>Sakr</a><a class="back" href="/">Back to the portfolio</a></div></header>
+<main id="main" class="wrap">
+<h1>API reference</h1>
+<p class="lede">Five back-end services, each built with FastAPI and SQLite. Every page here is generated from the OpenAPI schema the service itself publishes, and every request and response was captured by running that service against a fresh database.</p>
+<p class="fact">5 services, 29 endpoints, 29 tests passing. Each exchange shows the local address the service ran on (127.0.0.1). The code is in private repositories: a walkthrough is available on request.</p>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">The five services</h2><ul><li><a href="#url-shortener-api">URL Shortener API</a> <span class="n">4 endpoints</span></li><li><a href="#task-manager-auth-api">Task Manager API</a> <span class="n">7 endpoints</span></li><li><a href="#inventory-orders-api">Inventory &amp; Orders API</a> <span class="n">7 endpoints</span></li><li><a href="#expense-tracker-api">Expense Tracker API</a> <span class="n">6 endpoints</span></li><li><a href="#job-queue-api">Job Queue API</a> <span class="n">5 endpoints</span></li></ul></nav>
+
+<section class="api" id="url-shortener-api" aria-labelledby="url-shortener-api-h">
+  <h2 id="url-shortener-api-h">URL Shortener API</h2>
+  <p class="meta"><span>FastAPI</span><span>OpenAPI 3.1.0</span><span>SQLite</span><span>4 endpoints</span><span>5 tests passing</span></p>
+  <p class="what">Short links with a chosen or generated code, redirects, click counts per day, expiry dates, and a rate limit on how fast links can be created.</p>
+  <h3>Endpoints</h3>
+  <div class="tw"><table>
+    <caption class="vh">The endpoints of URL Shortener API</caption>
+    <thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">What it does</th><th scope="col">Auth</th></tr></thead>
+    <tbody><tr><td><span class="m m-post">POST</span></td><td><code>/links</code></td><td>Create a short link, with your own code or a generated one.</td><td class="sec"></td></tr><tr><td><span class="m m-delete">DELETE</span></td><td><code>/links/{code}</code></td><td>Delete a short link.</td><td class="sec"></td></tr><tr><td><span class="m m-get">GET</span></td><td><code>/links/{code}/stats</code></td><td>Click statistics for one code, counted per day.</td><td class="sec"></td></tr><tr><td><span class="m m-get">GET</span></td><td><code>/{code}</code></td><td>Follow a short link: answers 307 with the long URL and counts the click.</td><td class="sec"></td></tr></tbody>
+  </table></div>
+  <h3>Captured run</h3>
+  <p class="sub">Requests sent to the running service, with the responses it gave back.</p>
+  <ol class="run"><li class="ex"><p class="cap">Create a short link with a chosen code</p><p class="call"><span class="m m-post">POST</span> <code>/links</code></p><pre class="req">{
+  &quot;url&quot;: &quot;https://example.com/reports/2026/annual-review?ref=portfolio&quot;,
+  &quot;custom_code&quot;: &quot;annual-review&quot;
+}</pre><p class="status"><span class="code s2">201</span></p><pre class="res">{
+  &quot;code&quot;: &quot;annual-review&quot;,
+  &quot;short_url&quot;: &quot;http://127.0.0.1:40001/annual-review&quot;,
+  &quot;url&quot;: &quot;https://example.com/reports/2026/annual-review?ref=portfolio&quot;,
+  &quot;expires_at&quot;: null
+}</pre></li><li class="ex"><p class="cap">Follow the short link: the API answers with a redirect to the long URL</p><p class="call"><span class="m m-get">GET</span> <code>/annual-review</code></p><p class="status"><span class="code s3">307</span></p><p class="hdrs"><code>location: https://example.com/reports/2026/annual-review?ref=portfolio</code></p><p class="nobody">No body.</p></li><li class="ex"><p class="cap">Click statistics for a generated code, counted per day</p><p class="call"><span class="m m-get">GET</span> <code>/links/ixQJDQY/stats</code></p><p class="status"><span class="code s2">200</span></p><pre class="res">{
+  &quot;code&quot;: &quot;ixQJDQY&quot;,
+  &quot;url&quot;: &quot;https://example.com/pricing&quot;,
+  &quot;total_clicks&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-16T09:46:05.955588+00:00&quot;,
+  &quot;expires_at&quot;: null,
+  &quot;clicks_per_day&quot;: {}
+}</pre></li><li class="ex"><p class="cap">A URL that is not http or https is refused</p><p class="call"><span class="m m-post">POST</span> <code>/links</code></p><pre class="req">{
+  &quot;url&quot;: &quot;ftp://files.example.com/x&quot;
+}</pre><p class="status"><span class="code s4">422</span></p><pre class="res">{
+  &quot;detail&quot;: &quot;url must be a valid http(s) URL&quot;
+}</pre></li><li class="ex"><p class="cap">A link whose expiry has passed is gone: 410, not a redirect</p><p class="call"><span class="m m-get">GET</span> <code>/larftDZ</code></p><p class="status"><span class="code s4">410</span></p><pre class="res">{
+  &quot;detail&quot;: &quot;Link expired&quot;
+}</pre><p class="note">the expiry date was moved into the past in the database for this capture</p></li><li class="ex"><p class="cap">The rate limit is 30 creations per minute per IP: the request after that gets 429, not a link</p><p class="call"><span class="m m-post">POST</span> <code>/links</code></p><pre class="req">{
+  &quot;url&quot;: &quot;https://example.com/burst/27&quot;
+}</pre><p class="status"><span class="code s4">429</span></p><pre class="res">{
+  &quot;detail&quot;: &quot;Rate limit exceeded&quot;
+}</pre></li></ol>
+  <details><summary>The OpenAPI schema this service publishes</summary><pre class="spec">{
+ &quot;openapi&quot;: &quot;3.1.0&quot;,
+ &quot;info&quot;: {
+  &quot;title&quot;: &quot;URL Shortener API&quot;,
+  &quot;description&quot;: &quot;Create short links, track clicks, expire links.&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;
+ },
+ &quot;paths&quot;: {
+  &quot;/links&quot;: {
+   &quot;post&quot;: {
+    &quot;summary&quot;: &quot;Create Link&quot;,
+    &quot;operationId&quot;: &quot;create_link_links_post&quot;,
+    &quot;requestBody&quot;: {
+     &quot;content&quot;: {
+      &quot;application/json&quot;: {
+       &quot;schema&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/LinkIn&quot;
+       }
+      }
+     },
+     &quot;required&quot;: true
+    },
+    &quot;responses&quot;: {
+     &quot;201&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  &quot;/{code}&quot;: {
+   &quot;get&quot;: {
+    &quot;summary&quot;: &quot;Follow&quot;,
+    &quot;operationId&quot;: &quot;follow__code__get&quot;,
+    &quot;parameters&quot;: [
+     {
+      &quot;name&quot;: &quot;code&quot;,
+      &quot;in&quot;: &quot;path&quot;,
+      &quot;required&quot;: true,
+      &quot;schema&quot;: {
+       &quot;type&quot;: &quot;string&quot;,
+       &quot;title&quot;: &quot;Code&quot;
+      }
+     }
+    ],
+    &quot;responses&quot;: {
+     &quot;200&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  &quot;/links/{code}/stats&quot;: {
+   &quot;get&quot;: {
+    &quot;summary&quot;: &quot;Stats&quot;,
+    &quot;operationId&quot;: &quot;stats_links__code__stats_get&quot;,
+    &quot;parameters&quot;: [
+     {
+      &quot;name&quot;: &quot;code&quot;,
+      &quot;in&quot;: &quot;path&quot;,
+      &quot;required&quot;: true,
+      &quot;schema&quot;: {
+       &quot;type&quot;: &quot;string&quot;,
+       &quot;title&quot;: &quot;Code&quot;
+      }
+     }
+    ],
+    &quot;responses&quot;: {
+     &quot;200&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  &quot;/links/{code}&quot;: {
+   &quot;delete&quot;: {
+    &quot;summary&quot;: &quot;Delete&quot;,
+    &quot;operationId&quot;: &quot;delete_links__code__delete&quot;,
+    &quot;parameters&quot;: [
+     {
+      &quot;name&quot;: &quot;code&quot;,
+      &quot;in&quot;: &quot;path&quot;,
+      &quot;required&quot;: true,
+      &quot;schema&quot;: {
+       &quot;type&quot;: &quot;string&quot;,
+       &quot;title&quot;: &quot;Code&quot;
+      }
+     }
+    ],
+    &quot;responses&quot;: {
+     &quot;204&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ &quot;components&quot;: {
+  &quot;schemas&quot;: {
+   &quot;HTTPValidationError&quot;: {
+    &quot;properties&quot;: {
+     &quot;detail&quot;: {
+      &quot;items&quot;: {
+       &quot;$ref&quot;: &quot;#/components/schemas/ValidationError&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;title&quot;: &quot;Detail&quot;
+     }
+    },
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;title&quot;: &quot;HTTPValidationError&quot;
+   },
+   &quot;LinkIn&quot;: {
+    &quot;properties&quot;: {
+     &quot;url&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;title&quot;: &quot;Url&quot;,
+      &quot;examples&quot;: [
+       &quot;https://example.com/some/long/path&quot;
+      ]
+     },
+     &quot;custom_code&quot;: {
+      &quot;anyOf&quot;: [
+       {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;pattern&quot;: &quot;^[A-Za-z0-9_-]{3,32}$&quot;
+       },
+       {
+        &quot;type&quot;: &quot;null&quot;
+       }
+      ],
+      &quot;title&quot;: &quot;Custom Code&quot;
+     },
+     &quot;expires_in_days&quot;: {
+      &quot;anyOf&quot;: [
+       {
+        &quot;type&quot;: &quot;integer&quot;,
+        &quot;maximum&quot;: 365.0,
+        &quot;minimum&quot;: 1.0
+       },
+       {
+        &quot;type&quot;: &quot;null&quot;
+       }
+      ],
+      &quot;title&quot;: &quot;Expires In Days&quot;
+     }
+    },
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;required&quot;: [
+     &quot;url&quot;
+    ],
+    &quot;title&quot;: &quot;LinkIn&quot;
+   },
+   &quot;ValidationError&quot;: {
+    &quot;properties&quot;: {
+     &quot;loc&quot;: {
+      &quot;items&quot;: {
+       &quot;anyOf&quot;: [
+        {
+         &quot;type&quot;: &quot;string&quot;
+        },
+        {
+         &quot;type&quot;: &quot;integer&quot;
+        }
+       ]
+      },
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;title&quot;: &quot;Location&quot;
+     },
+     &quot;msg&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;title&quot;: &quot;Message&quot;
+     },
+     &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;title&quot;: &quot;Error Type&quot;
+     },
+     &quot;input&quot;: {
+      &quot;title&quot;: &quot;Input&quot;
+     },
+     &quot;ctx&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;title&quot;: &quot;Context&quot;
+     }
+    },
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;required&quot;: [
+     &quot;loc&quot;,
+     &quot;msg&quot;,
+     &quot;type&quot;
+    ],
+    &quot;title&quot;: &quot;ValidationError&quot;
+   }
+  }
+ }
+}</pre></details>
+</section>
+<section class="api" id="task-manager-auth-api" aria-labelledby="task-manager-auth-api-h">
+  <h2 id="task-manager-auth-api-h">Task Manager API</h2>
+  <p class="meta"><span>FastAPI</span><span>OpenAPI 3.1.0</span><span>SQLite</span><span>7 endpoints</span><span>6 tests passing</span></p>
+  <p class="what">JWT login and per-user tasks with filtering, search, pagination and priority ordering. Passwords are stored as salted PBKDF2 hashes, and one user cannot reach another user&#x27;s tasks.</p>
+  <h3>Endpoints</h3>
+  <div class="tw"><table>
+    <caption class="vh">The endpoints of Task Manager API</caption>
+    <thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">What it does</th><th scope="col">Auth</th></tr></thead>
+    <tbody><tr><td><span class="m m-post">POST</span></td><td><code>/auth/login</code></td><td>Log in and receive a JWT that lasts one hour.</td><td class="sec"></td></tr><tr><td><span class="m m-post">POST</span></td><td><code>/auth/register</code></td><td>Register with an email and a password of at least eight characters.</td><td class="sec"></td></tr><tr><td><span class="m m-get">GET</span></td><td><code>/tasks</code></td><td>List your tasks, filtered by status, searched by text and paged.</td><td class="sec">Bearer token</td></tr><tr><td><span class="m m-post">POST</span></td><td><code>/tasks</code></td><td>Create a task for the signed-in user.</td><td class="sec">Bearer token</td></tr><tr><td><span class="m m-get">GET</span></td><td><code>/tasks/{tid}</code></td><td>One of your tasks by id.</td><td class="sec">Bearer token</td></tr><tr><td><span class="m m-patch">PATCH</span></td><td><code>/tasks/{tid}</code></td><td>Change any field of one of your tasks.</td><td class="sec">Bearer token</td></tr><tr><td><span class="m m-delete">DELETE</span></td><td><code>/tasks/{tid}</code></td><td>Delete one of your tasks.</td><td class="sec">Bearer token</td></tr></tbody>
+  </table></div>
+  <h3>Captured run</h3>
+  <p class="sub">Requests sent to the running service, with the responses it gave back.</p>
+  <ol class="run"><li class="ex"><p class="cap">Register a user; the password is stored as a salted PBKDF2 hash, never in clear text</p><p class="call"><span class="m m-post">POST</span> <code>/auth/register</code></p><pre class="req">{
+  &quot;email&quot;: &quot;dev@example.com&quot;,
+  &quot;password&quot;: &quot;&lt;hidden&gt;&quot;
+}</pre><p class="status"><span class="code s2">201</span></p><pre class="res">{
+  &quot;id&quot;: 1,
+  &quot;email&quot;: &quot;dev@example.com&quot;
+}</pre></li><li class="ex"><p class="cap">A wrong password is refused</p><p class="call"><span class="m m-post">POST</span> <code>/auth/login</code></p><pre class="req">{
+  &quot;email&quot;: &quot;dev@example.com&quot;,
+  &quot;password&quot;: &quot;&lt;hidden&gt;&quot;
+}</pre><p class="status"><span class="code s4">401</span></p><pre class="res">{
+  &quot;detail&quot;: &quot;Wrong email or password&quot;
+}</pre></li><li class="ex"><p class="cap">Log in and receive a JWT, valid for one hour</p><p class="call"><span class="m m-post">POST</span> <code>/auth/login</code></p><pre class="req">{
+  &quot;email&quot;: &quot;dev@example.com&quot;,
+  &quot;password&quot;: &quot;&lt;hidden&gt;&quot;
+}</pre><p class="status"><span class="code s2">200</span></p><pre class="res">{
+  &quot;access_token&quot;: &quot;eyJ0eXAiOiJK…&lt;token hidden&gt;&quot;,
+  &quot;token_type&quot;: &quot;bearer&quot;,
+  &quot;expires_in&quot;: 3600
+}</pre></li><li class="ex"><p class="cap">Create a task as the signed-in user</p><p class="call"><span class="m m-post">POST</span> <code>/tasks</code></p><pre class="req">{
+  &quot;title&quot;: &quot;Fix the pagination bug&quot;,
+  &quot;status&quot;: &quot;done&quot;,
+  &quot;priority&quot;: 3
+}</pre><p class="status"><span class="code s2">201</span></p><pre class="res">{
+  &quot;id&quot;: 3,
+  &quot;user_id&quot;: 1,
+  &quot;title&quot;: &quot;Fix the pagination bug&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;status&quot;: &quot;done&quot;,
+  &quot;priority&quot;: 3,
+  &quot;due_date&quot;: null
+}</pre></li><li class="ex"><p class="cap">Filter by status and page the results</p><p class="call"><span class="m m-get">GET</span> <code>/tasks?status=todo&amp;page=1&amp;page_size=3</code></p><p class="status"><span class="code s2">200</span></p><pre class="res">{
+  &quot;total&quot;: 1,
+  &quot;page&quot;: 1,
+  &quot;page_size&quot;: 3,
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: 2,
+      &quot;user_id&quot;: 1,
+      &quot;title&quot;: &quot;Add the order report&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;status&quot;: &quot;todo&quot;,
+      &quot;priority&quot;: 2,
+      &quot;due_date&quot;: null
+    }
+  ]
+}</pre></li><li class="ex"><p class="cap">No token: the task list is closed</p><p class="call"><span class="m m-get">GET</span> <code>/tasks</code></p><p class="status"><span class="code s4">401</span></p><pre class="res">{
+  &quot;detail&quot;: &quot;Not authenticated&quot;
+}</pre></li><li class="ex"><p class="cap">A second user asking for the first user&#x27;s task gets 404, not the task</p><p class="call"><span class="m m-get">GET</span> <code>/tasks/3</code></p><p class="status"><span class="code s4">404</span></p><pre class="res">{
+  &quot;detail&quot;: &quot;Task not found&quot;
+}</pre></li><li class="ex"><p class="cap">The same email cannot register twice</p><p class="call"><span class="m m-post">POST</span> <code>/auth/register</code></p><pre class="req">{
+  &quot;email&quot;: &quot;dev@example.com&quot;,
+  &quot;password&quot;: &quot;&lt;hidden&gt;&quot;
+}</pre><p class="status"><span class="code s4">409</span></p><pre class="res">{
+  &quot;detail&quot;: &quot;Email already registered&quot;
+}</pre></li></ol>
+  <details><summary>The OpenAPI schema this service publishes</summary><pre class="spec">{
+ &quot;openapi&quot;: &quot;3.1.0&quot;,
+ &quot;info&quot;: {
+  &quot;title&quot;: &quot;Task Manager API&quot;,
+  &quot;description&quot;: &quot;JWT-protected task CRUD.&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;
+ },
+ &quot;paths&quot;: {
+  &quot;/auth/register&quot;: {
+   &quot;post&quot;: {
+    &quot;summary&quot;: &quot;Register&quot;,
+    &quot;operationId&quot;: &quot;register_auth_register_post&quot;,
+    &quot;requestBody&quot;: {
+     &quot;content&quot;: {
+      &quot;application/json&quot;: {
+       &quot;schema&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/Credentials&quot;
+       }
+      }
+     },
+     &quot;required&quot;: true
+    },
+    &quot;responses&quot;: {
+     &quot;201&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  &quot;/auth/login&quot;: {
+   &quot;post&quot;: {
+    &quot;summary&quot;: &quot;Login&quot;,
+    &quot;operationId&quot;: &quot;login_auth_login_post&quot;,
+    &quot;requestBody&quot;: {
+     &quot;content&quot;: {
+      &quot;application/json&quot;: {
+       &quot;schema&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/Credentials&quot;
+       }
+      }
+     },
+     &quot;required&quot;: true
+    },
+    &quot;responses&quot;: {
+     &quot;200&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  &quot;/tasks&quot;: {
+   &quot;post&quot;: {
+    &quot;summary&quot;: &quot;Create Task&quot;,
+    &quot;operationId&quot;: &quot;create_task_tasks_post&quot;,
+    &quot;security&quot;: [
+     {
+      &quot;HTTPBearer&quot;: []
+     }
+    ],
+    &quot;requestBody&quot;: {
+     &quot;required&quot;: true,
+     &quot;content&quot;: {
+      &quot;application/json&quot;: {
+       &quot;schema&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/TaskIn&quot;
+       }
+      }
+     }
+    },
+    &quot;responses&quot;: {
+     &quot;201&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   },
+   &quot;get&quot;: {
+    &quot;summary&quot;: &quot;List Tasks&quot;,
+    &quot;operationId&quot;: &quot;list_tasks_tasks_get&quot;,
+    &quot;security&quot;: [
+     {
+      &quot;HTTPBearer&quot;: []
+     }
+    ],
+    &quot;parameters&quot;: [
+     {
+      &quot;name&quot;: &quot;status&quot;,
+      &quot;in&quot;: &quot;query&quot;,
+      &quot;required&quot;: false,
+      &quot;schema&quot;: {
+       &quot;anyOf&quot;: [
+        {
+         &quot;type&quot;: &quot;string&quot;
+        },
+        {
+         &quot;type&quot;: &quot;null&quot;
+        }
+       ],
+       &quot;title&quot;: &quot;Status&quot;
+      }
+     },
+     {
+      &quot;name&quot;: &quot;q&quot;,
+      &quot;in&quot;: &quot;query&quot;,
+      &quot;required&quot;: false,
+      &quot;schema&quot;: {
+       &quot;anyOf&quot;: [
+        {
+         &quot;type&quot;: &quot;string&quot;
+        },
+        {
+         &quot;type&quot;: &quot;null&quot;
+        }
+       ],
+       &quot;title&quot;: &quot;Q&quot;
+      }
+     },
+     {
+      &quot;name&quot;: &quot;page&quot;,
+      &quot;in&quot;: &quot;query&quot;,
+      &quot;required&quot;: false,
+      &quot;schema&quot;: {
+       &quot;type&quot;: &quot;integer&quot;,
+       &quot;minimum&quot;: 1,
+       &quot;default&quot;: 1,
+       &quot;title&quot;: &quot;Page&quot;
+      }
+     },
+     {
+      &quot;name&quot;: &quot;page_size&quot;,
+      &quot;in&quot;: &quot;query&quot;,
+      &quot;required&quot;: false,
+      &quot;schema&quot;: {
+       &quot;type&quot;: &quot;integer&quot;,
+       &quot;maximum&quot;: 100,
+       &quot;minimum&quot;: 1,
+       &quot;default&quot;: 10,
+       &quot;title&quot;: &quot;Page Size&quot;
+      }
+     }
+    ],
+    &quot;responses&quot;: {
+     &quot;200&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  &quot;/tasks/{tid}&quot;: {
+   &quot;get&quot;: {
+    &quot;summary&quot;: &quot;Get Task&quot;,
+    &quot;operationId&quot;: &quot;get_task_tasks__tid__get&quot;,
+    &quot;security&quot;: [
+     {
+      &quot;HTTPBearer&quot;: []
+     }
+    ],
+    &quot;parameters&quot;: [
+     {
+      &quot;name&quot;: &quot;tid&quot;,
+      &quot;in&quot;: &quot;path&quot;,
+      &quot;required&quot;: true,
+      &quot;schema&quot;: {
+       &quot;type&quot;: &quot;integer&quot;,
+       &quot;title&quot;: &quot;Tid&quot;
+      }
+     }
+    ],
+    &quot;responses&quot;: {
+     &quot;200&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   },
+   &quot;patch&quot;: {
+    &quot;summary&quot;: &quot;Update Task&quot;,
+    &quot;operationId&quot;: &quot;update_task_tasks__tid__patch&quot;,
+    &quot;security&quot;: [
+     {
+      &quot;HTTPBearer&quot;: []
+     }
+    ],
+    &quot;parameters&quot;: [
+     {
+      &quot;name&quot;: &quot;tid&quot;,
+      &quot;in&quot;: &quot;path&quot;,
+      &quot;required&quot;: true,
+      &quot;schema&quot;: {
+       &quot;type&quot;: &quot;integer&quot;,
+       &quot;title&quot;: &quot;Tid&quot;
+      }
+     }
+    ],
+    &quot;requestBody&quot;: {
+     &quot;required&quot;: true,
+     &quot;content&quot;: {
+      &quot;application/json&quot;: {
+       &quot;schema&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/TaskPatch&quot;
+       }
+      }
+     }
+    },
+    &quot;responses&quot;: {
+     &quot;200&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   },
+   &quot;delete&quot;: {
+    &quot;summary&quot;: &quot;Delete Task&quot;,
+    &quot;operationId&quot;: &quot;delete_task_tasks__tid__delete&quot;,
+    &quot;security&quot;: [
+     {
+      &quot;HTTPBearer&quot;: []
+     }
+    ],
+    &quot;parameters&quot;: [
+     {
+      &quot;name&quot;: &quot;tid&quot;,
+      &quot;in&quot;: &quot;path&quot;,
+      &quot;required&quot;: true,
+      &quot;schema&quot;: {
+       &quot;type&quot;: &quot;integer&quot;,
+       &quot;title&quot;: &quot;Tid&quot;
+      }
+     }
+    ],
+    &quot;responses&quot;: {
+     &quot;204&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ &quot;components&quot;: {
+  &quot;schemas&quot;: {
+   &quot;Credentials&quot;: {
+    &quot;properties&quot;: {
+     &quot;email&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$&quot;,
+      &quot;title&quot;: &quot;Email&quot;
+     },
+     &quot;password&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 8,
+      &quot;title&quot;: &quot;Password&quot;
+     }
+    },
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;required&quot;: [
+     &quot;email&quot;,
+     &quot;password&quot;
+    ],
+    &quot;title&quot;: &quot;Credentials&quot;
+   },
+   &quot;HTTPValidationError&quot;: {
+    &quot;properties&quot;: {
+     &quot;detail&quot;: {
+      &quot;items&quot;: {
+       &quot;$ref&quot;: &quot;#/components/schemas/ValidationError&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;title&quot;: &quot;Detail&quot;
+     }
+    },
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;title&quot;: &quot;HTTPValidationError&quot;
+   },
+   &quot;TaskIn&quot;: {
+    &quot;properties&quot;: {
+     &quot;title&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;maxLength&quot;: 200,
+      &quot;minLength&quot;: 1,
+      &quot;title&quot;: &quot;Title&quot;
+     },
+     &quot;description&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;title&quot;: &quot;Description&quot;,
+      &quot;default&quot;: &quot;&quot;
+     },
+     &quot;status&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^(todo|doing|done)$&quot;,
+      &quot;title&quot;: &quot;Status&quot;,
+      &quot;default&quot;: &quot;todo&quot;
+     },
+     &quot;priority&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;maximum&quot;: 3.0,
+      &quot;minimum&quot;: 1.0,
+      &quot;title&quot;: &quot;Priority&quot;,
+      &quot;default&quot;: 2
+     },
+     &quot;due_date&quot;: {
+      &quot;anyOf&quot;: [
+       {
+        &quot;type&quot;: &quot;string&quot;
+       },
+       {
+        &quot;type&quot;: &quot;null&quot;
+       }
+      ],
+      &quot;title&quot;: &quot;Due Date&quot;
+     }
+    },
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;required&quot;: [
+     &quot;title&quot;
+    ],
+    &quot;title&quot;: &quot;TaskIn&quot;
+   },
+   &quot;TaskPatch&quot;: {
+    &quot;properties&quot;: {
+     &quot;title&quot;: {
+      &quot;anyOf&quot;: [
+       {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;maxLength&quot;: 200,
+        &quot;minLength&quot;: 1
+       },
+       {
+        &quot;type&quot;: &quot;null&quot;
+       }
+      ],
+      &quot;title&quot;: &quot;Title&quot;
+     },
+     &quot;description&quot;: {
+      &quot;anyOf&quot;: [
+       {
+        &quot;type&quot;: &quot;string&quot;
+       },
+       {
+        &quot;type&quot;: &quot;null&quot;
+       }
+      ],
+      &quot;title&quot;: &quot;Description&quot;
+     },
+     &quot;status&quot;: {
+      &quot;anyOf&quot;: [
+       {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;pattern&quot;: &quot;^(todo|doing|done)$&quot;
+       },
+       {
+        &quot;type&quot;: &quot;null&quot;
+       }
+      ],
+      &quot;title&quot;: &quot;Status&quot;
+     },
+     &quot;priority&quot;: {
+      &quot;anyOf&quot;: [
+       {
+        &quot;type&quot;: &quot;integer&quot;,
+        &quot;maximum&quot;: 3.0,
+        &quot;minimum&quot;: 1.0
+       },
+       {
+        &quot;type&quot;: &quot;null&quot;
+       }
+      ],
+      &quot;title&quot;: &quot;Priority&quot;
+     },
+     &quot;due_date&quot;: {
+      &quot;anyOf&quot;: [
+       {
+        &quot;type&quot;: &quot;string&quot;
+       },
+       {
+        &quot;type&quot;: &quot;null&quot;
+       }
+      ],
+      &quot;title&quot;: &quot;Due Date&quot;
+     }
+    },
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;title&quot;: &quot;TaskPatch&quot;
+   },
+   &quot;ValidationError&quot;: {
+    &quot;properties&quot;: {
+     &quot;loc&quot;: {
+      &quot;items&quot;: {
+       &quot;anyOf&quot;: [
+        {
+         &quot;type&quot;: &quot;string&quot;
+        },
+        {
+         &quot;type&quot;: &quot;integer&quot;
+        }
+       ]
+      },
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;title&quot;: &quot;Location&quot;
+     },
+     &quot;msg&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;title&quot;: &quot;Message&quot;
+     },
+     &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;title&quot;: &quot;Error Type&quot;
+     },
+     &quot;input&quot;: {
+      &quot;title&quot;: &quot;Input&quot;
+     },
+     &quot;ctx&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;title&quot;: &quot;Context&quot;
+     }
+    },
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;required&quot;: [
+     &quot;loc&quot;,
+     &quot;msg&quot;,
+     &quot;type&quot;
+    ],
+    &quot;title&quot;: &quot;ValidationError&quot;
+   }
+  },
+  &quot;securitySchemes&quot;: {
+   &quot;HTTPBearer&quot;: {
+    &quot;type&quot;: &quot;http&quot;,
+    &quot;scheme&quot;: &quot;bearer&quot;
+   }
+  }
+ }
+}</pre></details>
+</section>
+<section class="api" id="inventory-orders-api" aria-labelledby="inventory-orders-api-h">
+  <h2 id="inventory-orders-api-h">Inventory &amp; Orders API</h2>
+  <p class="meta"><span>FastAPI</span><span>OpenAPI 3.1.0</span><span>SQLite</span><span>7 endpoints</span><span>6 tests passing</span></p>
+  <p class="what">Products and stock, order placement that refuses to oversell, cancellation that puts stock back, and a sales report.</p>
+  <h3>Endpoints</h3>
+  <div class="tw"><table>
+    <caption class="vh">The endpoints of Inventory &amp; Orders API</caption>
+    <thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">What it does</th><th scope="col">Auth</th></tr></thead>
+    <tbody><tr><td><span class="m m-post">POST</span></td><td><code>/orders</code></td><td>Place an order: stock is taken only if every line can be filled.</td><td class="sec"></td></tr><tr><td><span class="m m-get">GET</span></td><td><code>/orders/{oid}</code></td><td>One order with its lines and total.</td><td class="sec"></td></tr><tr><td><span class="m m-post">POST</span></td><td><code>/orders/{oid}/cancel</code></td><td>Cancel an order and put its stock back.</td><td class="sec"></td></tr><tr><td><span class="m m-get">GET</span></td><td><code>/products</code></td><td>List products, optionally only those below a stock level.</td><td class="sec"></td></tr><tr><td><span class="m m-post">POST</span></td><td><code>/products</code></td><td>Add a product with its SKU, price in cents and stock.</td><td class="sec"></td></tr><tr><td><span class="m m-post">POST</span></td><td><code>/products/{pid}/restock</code></td><td>Add stock to a product.</td><td class="sec"></td></tr><tr><td><span class="m m-get">GET</span></td><td><code>/reports/sales</code></td><td>Sales report across orders.</td><td class="sec"></td></tr></tbody>
+  </table></div>
+  <h3>Captured run</h3>
+  <p class="sub">Requests sent to the running service, with the responses it gave back.</p>
+  <ol class="run"><li class="ex"><p class="cap">Add a product with two in stock, priced in cents so no rounding is lost</p><p class="call"><span class="m m-post">POST</span> <code>/products</code></p><pre class="req">{
+  &quot;sku&quot;: &quot;DESK-LAMP-01&quot;,
+  &quot;name&quot;: &quot;Desk lamp&quot;,
+  &quot;price_cents&quot;: 2450,
+  &quot;stock&quot;: 2
+}</pre><p class="status"><span class="code s2">201</span></p><pre class="res">{
+  &quot;id&quot;: 1,
+  &quot;sku&quot;: &quot;DESK-LAMP-01&quot;,
+  &quot;name&quot;: &quot;Desk lamp&quot;,
+  &quot;price_cents&quot;: 2450,
+  &quot;stock&quot;: 2
+}</pre></li><li class="ex"><p class="cap">Order both units: accepted, stock goes to zero</p><p class="call"><span class="m m-post">POST</span> <code>/orders</code></p><pre class="req">{
+  &quot;customer&quot;: &quot;Nour&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;product_id&quot;: 1,
+      &quot;qty&quot;: 2
+    }
+  ]
+}</pre><p class="status"><span class="code s2">201</span></p><pre class="res">{
+  &quot;id&quot;: 1,
+  &quot;customer&quot;: &quot;Nour&quot;,
+  &quot;status&quot;: &quot;placed&quot;,
+  &quot;total_cents&quot;: 4900
+}</pre></li><li class="ex"><p class="cap">A second order for a unit that is no longer there is refused, so stock cannot go negative</p><p class="call"><span class="m m-post">POST</span> <code>/orders</code></p><pre class="req">{
+  &quot;customer&quot;: &quot;Hana&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;product_id&quot;: 1,
+      &quot;qty&quot;: 1
+    }
+  ]
+}</pre><p class="status"><span class="code s4">409</span></p><pre class="res">{
+  &quot;detail&quot;: &quot;Insufficient stock for DESK-LAMP-01: have 0, need 1&quot;
+}</pre></li><li class="ex"><p class="cap">Cancelling the order puts the two units back in stock</p><p class="call"><span class="m m-post">POST</span> <code>/orders/1/cancel</code></p><p class="status"><span class="code s2">200</span></p><pre class="res">{
+  &quot;id&quot;: 1,
+  &quot;status&quot;: &quot;cancelled&quot;
+}</pre></li><li class="ex"><p class="cap">The product list after the cancel: back to two in stock</p><p class="call"><span class="m m-get">GET</span> <code>/products</code></p><p class="status"><span class="code s2">200</span></p><pre class="res">[
+  {
+    &quot;id&quot;: 1,
+    &quot;sku&quot;: &quot;DESK-LAMP-01&quot;,
+    &quot;name&quot;: &quot;Desk lamp&quot;,
+    &quot;price_cents&quot;: 2450,
+    &quot;stock&quot;: 2
+  }
+]</pre></li><li class="ex"><p class="cap">The sales report</p><p class="call"><span class="m m-get">GET</span> <code>/reports/sales</code></p><p class="status"><span class="code s2">200</span></p><pre class="res">[]</pre></li></ol>
+  <details><summary>The OpenAPI schema this service publishes</summary><pre class="spec">{
+ &quot;openapi&quot;: &quot;3.1.0&quot;,
+ &quot;info&quot;: {
+  &quot;title&quot;: &quot;Inventory &amp; Orders API&quot;,
+  &quot;description&quot;: &quot;Orders decrement stock atomically; cancelling restores it.&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;
+ },
+ &quot;paths&quot;: {
+  &quot;/products&quot;: {
+   &quot;post&quot;: {
+    &quot;summary&quot;: &quot;Add Product&quot;,
+    &quot;operationId&quot;: &quot;add_product_products_post&quot;,
+    &quot;requestBody&quot;: {
+     &quot;required&quot;: true,
+     &quot;content&quot;: {
+      &quot;application/json&quot;: {
+       &quot;schema&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/ProductIn&quot;
+       }
+      }
+     }
+    },
+    &quot;responses&quot;: {
+     &quot;201&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   },
+   &quot;get&quot;: {
+    &quot;summary&quot;: &quot;List Products&quot;,
+    &quot;operationId&quot;: &quot;list_products_products_get&quot;,
+    &quot;parameters&quot;: [
+     {
+      &quot;name&quot;: &quot;low_stock_below&quot;,
+      &quot;in&quot;: &quot;query&quot;,
+      &quot;required&quot;: false,
+      &quot;schema&quot;: {
+       &quot;anyOf&quot;: [
+        {
+         &quot;type&quot;: &quot;integer&quot;
+        },
+        {
+         &quot;type&quot;: &quot;null&quot;
+        }
+       ],
+       &quot;title&quot;: &quot;Low Stock Below&quot;
+      }
+     }
+    ],
+    &quot;responses&quot;: {
+     &quot;200&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  &quot;/products/{pid}/restock&quot;: {
+   &quot;post&quot;: {
+    &quot;summary&quot;: &quot;Restock&quot;,
+    &quot;operationId&quot;: &quot;restock_products__pid__restock_post&quot;,
+    &quot;parameters&quot;: [
+     {
+      &quot;name&quot;: &quot;pid&quot;,
+      &quot;in&quot;: &quot;path&quot;,
+      &quot;required&quot;: true,
+      &quot;schema&quot;: {
+       &quot;type&quot;: &quot;integer&quot;,
+       &quot;title&quot;: &quot;Pid&quot;
+      }
+     },
+     {
+      &quot;name&quot;: &quot;qty&quot;,
+      &quot;in&quot;: &quot;query&quot;,
+      &quot;required&quot;: true,
+      &quot;schema&quot;: {
+       &quot;type&quot;: &quot;integer&quot;,
+       &quot;title&quot;: &quot;Qty&quot;
+      }
+     }
+    ],
+    &quot;responses&quot;: {
+     &quot;200&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  &quot;/orders&quot;: {
+   &quot;post&quot;: {
+    &quot;summary&quot;: &quot;Place Order&quot;,
+    &quot;operationId&quot;: &quot;place_order_orders_post&quot;,
+    &quot;requestBody&quot;: {
+     &quot;content&quot;: {
+      &quot;application/json&quot;: {
+       &quot;schema&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/OrderIn&quot;
+       }
+      }
+     },
+     &quot;required&quot;: true
+    },
+    &quot;responses&quot;: {
+     &quot;201&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  &quot;/orders/{oid}&quot;: {
+   &quot;get&quot;: {
+    &quot;summary&quot;: &quot;Get Order&quot;,
+    &quot;operationId&quot;: &quot;get_order_orders__oid__get&quot;,
+    &quot;parameters&quot;: [
+     {
+      &quot;name&quot;: &quot;oid&quot;,
+      &quot;in&quot;: &quot;path&quot;,
+      &quot;required&quot;: true,
+      &quot;schema&quot;: {
+       &quot;type&quot;: &quot;integer&quot;,
+       &quot;title&quot;: &quot;Oid&quot;
+      }
+     }
+    ],
+    &quot;responses&quot;: {
+     &quot;200&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  &quot;/orders/{oid}/cancel&quot;: {
+   &quot;post&quot;: {
+    &quot;summary&quot;: &quot;Cancel&quot;,
+    &quot;operationId&quot;: &quot;cancel_orders__oid__cancel_post&quot;,
+    &quot;parameters&quot;: [
+     {
+      &quot;name&quot;: &quot;oid&quot;,
+      &quot;in&quot;: &quot;path&quot;,
+      &quot;required&quot;: true,
+      &quot;schema&quot;: {
+       &quot;type&quot;: &quot;integer&quot;,
+       &quot;title&quot;: &quot;Oid&quot;
+      }
+     }
+    ],
+    &quot;responses&quot;: {
+     &quot;200&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  &quot;/reports/sales&quot;: {
+   &quot;get&quot;: {
+    &quot;summary&quot;: &quot;Sales Report&quot;,
+    &quot;operationId&quot;: &quot;sales_report_reports_sales_get&quot;,
+    &quot;responses&quot;: {
+     &quot;200&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ &quot;components&quot;: {
+  &quot;schemas&quot;: {
+   &quot;HTTPValidationError&quot;: {
+    &quot;properties&quot;: {
+     &quot;detail&quot;: {
+      &quot;items&quot;: {
+       &quot;$ref&quot;: &quot;#/components/schemas/ValidationError&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;title&quot;: &quot;Detail&quot;
+     }
+    },
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;title&quot;: &quot;HTTPValidationError&quot;
+   },
+   &quot;Line&quot;: {
+    &quot;properties&quot;: {
+     &quot;product_id&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;title&quot;: &quot;Product Id&quot;
+     },
+     &quot;qty&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;maximum&quot;: 1000.0,
+      &quot;minimum&quot;: 1.0,
+      &quot;title&quot;: &quot;Qty&quot;
+     }
+    },
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;required&quot;: [
+     &quot;product_id&quot;,
+     &quot;qty&quot;
+    ],
+    &quot;title&quot;: &quot;Line&quot;
+   },
+   &quot;OrderIn&quot;: {
+    &quot;properties&quot;: {
+     &quot;customer&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;title&quot;: &quot;Customer&quot;
+     },
+     &quot;items&quot;: {
+      &quot;items&quot;: {
+       &quot;$ref&quot;: &quot;#/components/schemas/Line&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;minItems&quot;: 1,
+      &quot;title&quot;: &quot;Items&quot;
+     }
+    },
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;required&quot;: [
+     &quot;customer&quot;,
+     &quot;items&quot;
+    ],
+    &quot;title&quot;: &quot;OrderIn&quot;
+   },
+   &quot;ProductIn&quot;: {
+    &quot;properties&quot;: {
+     &quot;sku&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;maxLength&quot;: 40,
+      &quot;minLength&quot;: 1,
+      &quot;title&quot;: &quot;Sku&quot;
+     },
+     &quot;name&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;title&quot;: &quot;Name&quot;
+     },
+     &quot;price_cents&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 0.0,
+      &quot;title&quot;: &quot;Price Cents&quot;
+     },
+     &quot;stock&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 0.0,
+      &quot;title&quot;: &quot;Stock&quot;
+     }
+    },
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;required&quot;: [
+     &quot;sku&quot;,
+     &quot;name&quot;,
+     &quot;price_cents&quot;,
+     &quot;stock&quot;
+    ],
+    &quot;title&quot;: &quot;ProductIn&quot;
+   },
+   &quot;ValidationError&quot;: {
+    &quot;properties&quot;: {
+     &quot;loc&quot;: {
+      &quot;items&quot;: {
+       &quot;anyOf&quot;: [
+        {
+         &quot;type&quot;: &quot;string&quot;
+        },
+        {
+         &quot;type&quot;: &quot;integer&quot;
+        }
+       ]
+      },
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;title&quot;: &quot;Location&quot;
+     },
+     &quot;msg&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;title&quot;: &quot;Message&quot;
+     },
+     &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;title&quot;: &quot;Error Type&quot;
+     },
+     &quot;input&quot;: {
+      &quot;title&quot;: &quot;Input&quot;
+     },
+     &quot;ctx&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;title&quot;: &quot;Context&quot;
+     }
+    },
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;required&quot;: [
+     &quot;loc&quot;,
+     &quot;msg&quot;,
+     &quot;type&quot;
+    ],
+    &quot;title&quot;: &quot;ValidationError&quot;
+   }
+  }
+ }
+}</pre></details>
+</section>
+<section class="api" id="expense-tracker-api" aria-labelledby="expense-tracker-api-h">
+  <h2 id="expense-tracker-api-h">Expense Tracker API</h2>
+  <p class="meta"><span>FastAPI</span><span>OpenAPI 3.1.0</span><span>SQLite</span><span>6 endpoints</span><span>5 tests passing</span></p>
+  <p class="what">Expenses by category, monthly budgets with over-budget flags, monthly summaries and a CSV export.</p>
+  <h3>Endpoints</h3>
+  <div class="tw"><table>
+    <caption class="vh">The endpoints of Expense Tracker API</caption>
+    <thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">What it does</th><th scope="col">Auth</th></tr></thead>
+    <tbody><tr><td><span class="m m-put">PUT</span></td><td><code>/budgets</code></td><td>Set the monthly budget for one category.</td><td class="sec"></td></tr><tr><td><span class="m m-get">GET</span></td><td><code>/expenses</code></td><td>List expenses, filtered by category and month.</td><td class="sec"></td></tr><tr><td><span class="m m-post">POST</span></td><td><code>/expenses</code></td><td>Log an expense with a category, an amount in cents and a date.</td><td class="sec"></td></tr><tr><td><span class="m m-delete">DELETE</span></td><td><code>/expenses/{eid}</code></td><td>Delete one expense.</td><td class="sec"></td></tr><tr><td><span class="m m-get">GET</span></td><td><code>/export.csv</code></td><td>Every expense as CSV.</td><td class="sec"></td></tr><tr><td><span class="m m-get">GET</span></td><td><code>/summary/{month}</code></td><td>The month&#x27;s totals by category, with budget state and over-budget flags.</td><td class="sec"></td></tr></tbody>
+  </table></div>
+  <h3>Captured run</h3>
+  <p class="sub">Requests sent to the running service, with the responses it gave back.</p>
+  <ol class="run"><li class="ex"><p class="cap">Set a monthly budget for one category</p><p class="call"><span class="m m-put">PUT</span> <code>/budgets</code></p><pre class="req">{
+  &quot;category&quot;: &quot;food&quot;,
+  &quot;month&quot;: &quot;2026-12&quot;,
+  &quot;limit_cents&quot;: 30000
+}</pre><p class="status"><span class="code s2">200</span></p><pre class="res">{
+  &quot;category&quot;: &quot;food&quot;,
+  &quot;month&quot;: &quot;2026-12&quot;,
+  &quot;limit_cents&quot;: 30000
+}</pre></li><li class="ex"><p class="cap">Log an expense</p><p class="call"><span class="m m-post">POST</span> <code>/expenses</code></p><pre class="req">{
+  &quot;amount_cents&quot;: 11000,
+  &quot;category&quot;: &quot;food&quot;,
+  &quot;note&quot;: &quot;groceries&quot;,
+  &quot;spent_on&quot;: &quot;2026-12-09&quot;
+}</pre><p class="status"><span class="code s2">201</span></p><pre class="res">{
+  &quot;id&quot;: 3,
+  &quot;category&quot;: &quot;food&quot;,
+  &quot;amount_cents&quot;: 11000,
+  &quot;spent_on&quot;: &quot;2026-12-09&quot;,
+  &quot;budget&quot;: {
+    &quot;limit_cents&quot;: 30000,
+    &quot;spent_cents&quot;: 32550,
+    &quot;remaining_cents&quot;: -2550,
+    &quot;over_budget&quot;: true
+  }
+}</pre></li><li class="ex"><p class="cap">The monthly summary flags the category that went over its budget</p><p class="call"><span class="m m-get">GET</span> <code>/summary/2026-12</code></p><p class="status"><span class="code s2">200</span></p><pre class="res">{
+  &quot;month&quot;: &quot;2026-12&quot;,
+  &quot;total_cents&quot;: 32550,
+  &quot;categories&quot;: [
+    {
+      &quot;category&quot;: &quot;food&quot;,
+      &quot;total_cents&quot;: 32550,
+      &quot;count&quot;: 3,
+      &quot;percent&quot;: 100.0,
+      &quot;budget&quot;: {
+        &quot;limit_cents&quot;: 30000,
+        &quot;spent_cents&quot;: 32550,
+        &quot;remaining_cents&quot;: -2550,
+        &quot;over_budget&quot;: true
+      }
+    }
+  ]
+}</pre></li><li class="ex"><p class="cap">The same data as CSV</p><p class="call"><span class="m m-get">GET</span> <code>/export.csv</code></p><p class="status"><span class="code s2">200</span></p><p class="hdrs"><code>content-type: text/plain; charset=utf-8</code></p><pre class="res">[
+  &quot;id,spent_on,category,amount,note&quot;,
+  &quot;1,2026-12-02,food,120.50,groceries&quot;,
+  &quot;2,2026-12-05,food,95.00,groceries&quot;,
+  &quot;3,2026-12-09,food,110.00,groceries&quot;
+]</pre></li></ol>
+  <details><summary>The OpenAPI schema this service publishes</summary><pre class="spec">{
+ &quot;openapi&quot;: &quot;3.1.0&quot;,
+ &quot;info&quot;: {
+  &quot;title&quot;: &quot;Expense Tracker API&quot;,
+  &quot;description&quot;: &quot;Track spending, set monthly budgets per category, get summaries.&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;
+ },
+ &quot;paths&quot;: {
+  &quot;/expenses&quot;: {
+   &quot;post&quot;: {
+    &quot;summary&quot;: &quot;Add Expense&quot;,
+    &quot;operationId&quot;: &quot;add_expense_expenses_post&quot;,
+    &quot;requestBody&quot;: {
+     &quot;required&quot;: true,
+     &quot;content&quot;: {
+      &quot;application/json&quot;: {
+       &quot;schema&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/ExpenseIn&quot;
+       }
+      }
+     }
+    },
+    &quot;responses&quot;: {
+     &quot;201&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   },
+   &quot;get&quot;: {
+    &quot;summary&quot;: &quot;List Expenses&quot;,
+    &quot;operationId&quot;: &quot;list_expenses_expenses_get&quot;,
+    &quot;parameters&quot;: [
+     {
+      &quot;name&quot;: &quot;category&quot;,
+      &quot;in&quot;: &quot;query&quot;,
+      &quot;required&quot;: false,
+      &quot;schema&quot;: {
+       &quot;anyOf&quot;: [
+        {
+         &quot;type&quot;: &quot;string&quot;
+        },
+        {
+         &quot;type&quot;: &quot;null&quot;
+        }
+       ],
+       &quot;title&quot;: &quot;Category&quot;
+      }
+     },
+     {
+      &quot;name&quot;: &quot;month&quot;,
+      &quot;in&quot;: &quot;query&quot;,
+      &quot;required&quot;: false,
+      &quot;schema&quot;: {
+       &quot;anyOf&quot;: [
+        {
+         &quot;type&quot;: &quot;string&quot;,
+         &quot;pattern&quot;: &quot;^\\d{4}-\\d{2}$&quot;
+        },
+        {
+         &quot;type&quot;: &quot;null&quot;
+        }
+       ],
+       &quot;title&quot;: &quot;Month&quot;
+      }
+     },
+     {
+      &quot;name&quot;: &quot;limit&quot;,
+      &quot;in&quot;: &quot;query&quot;,
+      &quot;required&quot;: false,
+      &quot;schema&quot;: {
+       &quot;type&quot;: &quot;integer&quot;,
+       &quot;maximum&quot;: 500,
+       &quot;minimum&quot;: 1,
+       &quot;default&quot;: 50,
+       &quot;title&quot;: &quot;Limit&quot;
+      }
+     }
+    ],
+    &quot;responses&quot;: {
+     &quot;200&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  &quot;/expenses/{eid}&quot;: {
+   &quot;delete&quot;: {
+    &quot;summary&quot;: &quot;Delete Expense&quot;,
+    &quot;operationId&quot;: &quot;delete_expense_expenses__eid__delete&quot;,
+    &quot;parameters&quot;: [
+     {
+      &quot;name&quot;: &quot;eid&quot;,
+      &quot;in&quot;: &quot;path&quot;,
+      &quot;required&quot;: true,
+      &quot;schema&quot;: {
+       &quot;type&quot;: &quot;integer&quot;,
+       &quot;title&quot;: &quot;Eid&quot;
+      }
+     }
+    ],
+    &quot;responses&quot;: {
+     &quot;204&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  &quot;/budgets&quot;: {
+   &quot;put&quot;: {
+    &quot;summary&quot;: &quot;Set Budget&quot;,
+    &quot;operationId&quot;: &quot;set_budget_budgets_put&quot;,
+    &quot;requestBody&quot;: {
+     &quot;content&quot;: {
+      &quot;application/json&quot;: {
+       &quot;schema&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/BudgetIn&quot;
+       }
+      }
+     },
+     &quot;required&quot;: true
+    },
+    &quot;responses&quot;: {
+     &quot;200&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  &quot;/summary/{month}&quot;: {
+   &quot;get&quot;: {
+    &quot;summary&quot;: &quot;Summary&quot;,
+    &quot;operationId&quot;: &quot;summary_summary__month__get&quot;,
+    &quot;parameters&quot;: [
+     {
+      &quot;name&quot;: &quot;month&quot;,
+      &quot;in&quot;: &quot;path&quot;,
+      &quot;required&quot;: true,
+      &quot;schema&quot;: {
+       &quot;type&quot;: &quot;string&quot;,
+       &quot;title&quot;: &quot;Month&quot;
+      }
+     }
+    ],
+    &quot;responses&quot;: {
+     &quot;200&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  &quot;/export.csv&quot;: {
+   &quot;get&quot;: {
+    &quot;summary&quot;: &quot;Export Csv&quot;,
+    &quot;operationId&quot;: &quot;export_csv_export_csv_get&quot;,
+    &quot;responses&quot;: {
+     &quot;200&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;text/plain&quot;: {
+        &quot;schema&quot;: {
+         &quot;type&quot;: &quot;string&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ &quot;components&quot;: {
+  &quot;schemas&quot;: {
+   &quot;BudgetIn&quot;: {
+    &quot;properties&quot;: {
+     &quot;category&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;title&quot;: &quot;Category&quot;
+     },
+     &quot;month&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^\\d{4}-(0[1-9]|1[0-2])$&quot;,
+      &quot;title&quot;: &quot;Month&quot;
+     },
+     &quot;limit_cents&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;exclusiveMinimum&quot;: 0.0,
+      &quot;title&quot;: &quot;Limit Cents&quot;
+     }
+    },
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;required&quot;: [
+     &quot;category&quot;,
+     &quot;month&quot;,
+     &quot;limit_cents&quot;
+    ],
+    &quot;title&quot;: &quot;BudgetIn&quot;
+   },
+   &quot;ExpenseIn&quot;: {
+    &quot;properties&quot;: {
+     &quot;amount_cents&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;exclusiveMinimum&quot;: 0.0,
+      &quot;title&quot;: &quot;Amount Cents&quot;
+     },
+     &quot;category&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;maxLength&quot;: 40,
+      &quot;minLength&quot;: 1,
+      &quot;title&quot;: &quot;Category&quot;
+     },
+     &quot;note&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;title&quot;: &quot;Note&quot;,
+      &quot;default&quot;: &quot;&quot;
+     },
+     &quot;spent_on&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;date&quot;,
+      &quot;title&quot;: &quot;Spent On&quot;
+     }
+    },
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;required&quot;: [
+     &quot;amount_cents&quot;,
+     &quot;category&quot;
+    ],
+    &quot;title&quot;: &quot;ExpenseIn&quot;
+   },
+   &quot;HTTPValidationError&quot;: {
+    &quot;properties&quot;: {
+     &quot;detail&quot;: {
+      &quot;items&quot;: {
+       &quot;$ref&quot;: &quot;#/components/schemas/ValidationError&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;title&quot;: &quot;Detail&quot;
+     }
+    },
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;title&quot;: &quot;HTTPValidationError&quot;
+   },
+   &quot;ValidationError&quot;: {
+    &quot;properties&quot;: {
+     &quot;loc&quot;: {
+      &quot;items&quot;: {
+       &quot;anyOf&quot;: [
+        {
+         &quot;type&quot;: &quot;string&quot;
+        },
+        {
+         &quot;type&quot;: &quot;integer&quot;
+        }
+       ]
+      },
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;title&quot;: &quot;Location&quot;
+     },
+     &quot;msg&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;title&quot;: &quot;Message&quot;
+     },
+     &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;title&quot;: &quot;Error Type&quot;
+     },
+     &quot;input&quot;: {
+      &quot;title&quot;: &quot;Input&quot;
+     },
+     &quot;ctx&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;title&quot;: &quot;Context&quot;
+     }
+    },
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;required&quot;: [
+     &quot;loc&quot;,
+     &quot;msg&quot;,
+     &quot;type&quot;
+    ],
+    &quot;title&quot;: &quot;ValidationError&quot;
+   }
+  }
+ }
+}</pre></details>
+</section>
+<section class="api" id="job-queue-api" aria-labelledby="job-queue-api-h">
+  <h2 id="job-queue-api-h">Job Queue API</h2>
+  <p class="meta"><span>FastAPI</span><span>OpenAPI 3.1.0</span><span>SQLite</span><span>5 endpoints</span><span>7 tests passing</span></p>
+  <p class="what">Background jobs run by a worker with retries and exponential backoff. A failed job keeps its error and can be retried.</p>
+  <h3>Endpoints</h3>
+  <div class="tw"><table>
+    <caption class="vh">The endpoints of Job Queue API</caption>
+    <thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">What it does</th><th scope="col">Auth</th></tr></thead>
+    <tbody><tr><td><span class="m m-get">GET</span></td><td><code>/jobs</code></td><td>List jobs, optionally by status.</td><td class="sec"></td></tr><tr><td><span class="m m-post">POST</span></td><td><code>/jobs</code></td><td>Submit a job: echo, sum, sleep or fail. Answers 202 and queues it.</td><td class="sec"></td></tr><tr><td><span class="m m-get">GET</span></td><td><code>/jobs/{jid}</code></td><td>One job with its status, attempts, result or error.</td><td class="sec"></td></tr><tr><td><span class="m m-post">POST</span></td><td><code>/jobs/{jid}/retry</code></td><td>Queue a failed job again.</td><td class="sec"></td></tr><tr><td><span class="m m-get">GET</span></td><td><code>/stats</code></td><td>Queue statistics by status.</td><td class="sec"></td></tr></tbody>
+  </table></div>
+  <h3>Captured run</h3>
+  <p class="sub">Requests sent to the running service, with the responses it gave back.</p>
+  <ol class="run"><li class="ex"><p class="cap">Submit a job: accepted, queued, 202</p><p class="call"><span class="m m-post">POST</span> <code>/jobs</code></p><pre class="req">{
+  &quot;type&quot;: &quot;sum&quot;,
+  &quot;payload&quot;: {
+    &quot;numbers&quot;: [
+      3,
+      4,
+      5
+    ]
+  }
+}</pre><p class="status"><span class="code s2">202</span></p><pre class="res">{
+  &quot;id&quot;: 1,
+  &quot;status&quot;: &quot;queued&quot;
+}</pre></li><li class="ex"><p class="cap">A worker picks the job up and stores the result</p><p class="call"><span class="m m-get">GET</span> <code>/jobs/1</code></p><p class="status"><span class="code s2">200</span></p><pre class="res">{
+  &quot;id&quot;: 1,
+  &quot;type&quot;: &quot;sum&quot;,
+  &quot;payload&quot;: {
+    &quot;numbers&quot;: [
+      3,
+      4,
+      5
+    ]
+  },
+  &quot;status&quot;: &quot;done&quot;,
+  &quot;attempts&quot;: 1,
+  &quot;max_attempts&quot;: 3,
+  &quot;run_at&quot;: 1797414368.65439,
+  &quot;result&quot;: {
+    &quot;sum&quot;: 12
+  },
+  &quot;error&quot;: null
+}</pre></li><li class="ex"><p class="cap">A job that always fails, with three attempts allowed</p><p class="call"><span class="m m-post">POST</span> <code>/jobs</code></p><pre class="req">{
+  &quot;type&quot;: &quot;fail&quot;,
+  &quot;payload&quot;: {},
+  &quot;max_attempts&quot;: 3
+}</pre><p class="status"><span class="code s2">202</span></p><pre class="res">{
+  &quot;id&quot;: 2,
+  &quot;status&quot;: &quot;queued&quot;
+}</pre></li><li class="ex"><p class="cap">It is retried twice, waiting longer each time, then marked failed with the error kept</p><p class="call"><span class="m m-get">GET</span> <code>/jobs/2</code></p><p class="status"><span class="code s2">200</span></p><pre class="res">{
+  &quot;id&quot;: 2,
+  &quot;type&quot;: &quot;fail&quot;,
+  &quot;payload&quot;: {},
+  &quot;status&quot;: &quot;failed&quot;,
+  &quot;attempts&quot;: 3,
+  &quot;max_attempts&quot;: 3,
+  &quot;run_at&quot;: 1797414372.0199263,
+  &quot;result&quot;: null,
+  &quot;error&quot;: &quot;intentional failure&quot;
+}</pre><p class="note">three attempts, backoff 1 s then 2 s</p></li><li class="ex"><p class="cap">Queue statistics</p><p class="call"><span class="m m-get">GET</span> <code>/stats</code></p><p class="status"><span class="code s2">200</span></p><pre class="res">{
+  &quot;done&quot;: 1,
+  &quot;failed&quot;: 1
+}</pre></li><li class="ex"><p class="cap">An unknown job type is refused with the list of types that exist</p><p class="call"><span class="m m-post">POST</span> <code>/jobs</code></p><pre class="req">{
+  &quot;type&quot;: &quot;nope&quot;
+}</pre><p class="status"><span class="code s4">422</span></p><pre class="res">{
+  &quot;detail&quot;: &quot;Unknown job type. Available: [&#x27;echo&#x27;, &#x27;fail&#x27;, &#x27;sleep&#x27;, &#x27;sum&#x27;]&quot;
+}</pre></li></ol>
+  <details><summary>The OpenAPI schema this service publishes</summary><pre class="spec">{
+ &quot;openapi&quot;: &quot;3.1.0&quot;,
+ &quot;info&quot;: {
+  &quot;title&quot;: &quot;Job Queue API&quot;,
+  &quot;description&quot;: &quot;Background jobs with retries.&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;
+ },
+ &quot;paths&quot;: {
+  &quot;/jobs&quot;: {
+   &quot;post&quot;: {
+    &quot;summary&quot;: &quot;Submit&quot;,
+    &quot;operationId&quot;: &quot;submit_jobs_post&quot;,
+    &quot;requestBody&quot;: {
+     &quot;required&quot;: true,
+     &quot;content&quot;: {
+      &quot;application/json&quot;: {
+       &quot;schema&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/JobIn&quot;
+       }
+      }
+     }
+    },
+    &quot;responses&quot;: {
+     &quot;202&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   },
+   &quot;get&quot;: {
+    &quot;summary&quot;: &quot;List Jobs&quot;,
+    &quot;operationId&quot;: &quot;list_jobs_jobs_get&quot;,
+    &quot;parameters&quot;: [
+     {
+      &quot;name&quot;: &quot;status&quot;,
+      &quot;in&quot;: &quot;query&quot;,
+      &quot;required&quot;: false,
+      &quot;schema&quot;: {
+       &quot;anyOf&quot;: [
+        {
+         &quot;type&quot;: &quot;string&quot;
+        },
+        {
+         &quot;type&quot;: &quot;null&quot;
+        }
+       ],
+       &quot;title&quot;: &quot;Status&quot;
+      }
+     }
+    ],
+    &quot;responses&quot;: {
+     &quot;200&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  &quot;/jobs/{jid}&quot;: {
+   &quot;get&quot;: {
+    &quot;summary&quot;: &quot;Get Job&quot;,
+    &quot;operationId&quot;: &quot;get_job_jobs__jid__get&quot;,
+    &quot;parameters&quot;: [
+     {
+      &quot;name&quot;: &quot;jid&quot;,
+      &quot;in&quot;: &quot;path&quot;,
+      &quot;required&quot;: true,
+      &quot;schema&quot;: {
+       &quot;type&quot;: &quot;integer&quot;,
+       &quot;title&quot;: &quot;Jid&quot;
+      }
+     }
+    ],
+    &quot;responses&quot;: {
+     &quot;200&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  &quot;/stats&quot;: {
+   &quot;get&quot;: {
+    &quot;summary&quot;: &quot;Stats&quot;,
+    &quot;operationId&quot;: &quot;stats_stats_get&quot;,
+    &quot;responses&quot;: {
+     &quot;200&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     }
+    }
+   }
+  },
+  &quot;/jobs/{jid}/retry&quot;: {
+   &quot;post&quot;: {
+    &quot;summary&quot;: &quot;Retry&quot;,
+    &quot;operationId&quot;: &quot;retry_jobs__jid__retry_post&quot;,
+    &quot;parameters&quot;: [
+     {
+      &quot;name&quot;: &quot;jid&quot;,
+      &quot;in&quot;: &quot;path&quot;,
+      &quot;required&quot;: true,
+      &quot;schema&quot;: {
+       &quot;type&quot;: &quot;integer&quot;,
+       &quot;title&quot;: &quot;Jid&quot;
+      }
+     }
+    ],
+    &quot;responses&quot;: {
+     &quot;200&quot;: {
+      &quot;description&quot;: &quot;Successful Response&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {}
+       }
+      }
+     },
+     &quot;422&quot;: {
+      &quot;description&quot;: &quot;Validation Error&quot;,
+      &quot;content&quot;: {
+       &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+         &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ &quot;components&quot;: {
+  &quot;schemas&quot;: {
+   &quot;HTTPValidationError&quot;: {
+    &quot;properties&quot;: {
+     &quot;detail&quot;: {
+      &quot;items&quot;: {
+       &quot;$ref&quot;: &quot;#/components/schemas/ValidationError&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;title&quot;: &quot;Detail&quot;
+     }
+    },
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;title&quot;: &quot;HTTPValidationError&quot;
+   },
+   &quot;JobIn&quot;: {
+    &quot;properties&quot;: {
+     &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;title&quot;: &quot;Type&quot;
+     },
+     &quot;payload&quot;: {
+      &quot;additionalProperties&quot;: true,
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;title&quot;: &quot;Payload&quot;
+     },
+     &quot;max_attempts&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;maximum&quot;: 10.0,
+      &quot;minimum&quot;: 1.0,
+      &quot;title&quot;: &quot;Max Attempts&quot;,
+      &quot;default&quot;: 3
+     }
+    },
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;required&quot;: [
+     &quot;type&quot;
+    ],
+    &quot;title&quot;: &quot;JobIn&quot;
+   },
+   &quot;ValidationError&quot;: {
+    &quot;properties&quot;: {
+     &quot;loc&quot;: {
+      &quot;items&quot;: {
+       &quot;anyOf&quot;: [
+        {
+         &quot;type&quot;: &quot;string&quot;
+        },
+        {
+         &quot;type&quot;: &quot;integer&quot;
+        }
+       ]
+      },
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;title&quot;: &quot;Location&quot;
+     },
+     &quot;msg&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;title&quot;: &quot;Message&quot;
+     },
+     &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;title&quot;: &quot;Error Type&quot;
+     },
+     &quot;input&quot;: {
+      &quot;title&quot;: &quot;Input&quot;
+     },
+     &quot;ctx&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;title&quot;: &quot;Context&quot;
+     }
+    },
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;required&quot;: [
+     &quot;loc&quot;,
+     &quot;msg&quot;,
+     &quot;type&quot;
+    ],
+    &quot;title&quot;: &quot;ValidationError&quot;
+   }
+  }
+ }
+}</pre></details>
+</section>
+</main>
+<footer><div class="wrap"><p>Ahmed Sakr, software developer. <a href="/">Portfolio</a> · <a href="https://github.com/ahmedsaakr2007-arch">GitHub</a></p></div></footer>
+</body></html>
