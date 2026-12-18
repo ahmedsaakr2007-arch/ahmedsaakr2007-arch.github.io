@@ -5,20 +5,19 @@ slides, no voice-over: the screens carry it. This note says how to get the same 
 again, because the difference between a good take and a wasted morning is knowing which
 demo account and which data state produced it.
 
-## paytime-demo.mp4 (38 s, 754 KB)
+## paytime-demo.mp4 (26 s, 344 KB)
 
 PayTime, attendance and payroll. Source: `ahmedsaakr2007-arch/08-attendance-and-payroll`.
 
-- **Data state:** a fresh database. Delete `paytime.db` in the project folder and start
-  the app; it seeds itself with demo people, shifts and time entries.
-- **Take:** open the portal (it lands on an employee's own page; the first take was Layla
-  Mansour), let the live clock and the week's hours show, then the admin console →
-  Timesheets → "Approve everything shown", then Payroll → "Create payroll run" and hold on
-  the finished run: gross $107,540, deductions $32,215, net $75,325, 32 payslips.
-- **Careful:** the payroll button is "Create payroll run" only while no draft run exists
-  for that period. If one does, open it instead of creating another, or reset the database.
-- **Do not use:** the shared kiosk, until the fix of 18 December is in the build you run.
-  Before it, every code was refused.
+- **Data state:** a fresh database. Delete `paytime.db` in the project folder and start the app.
+- **Take:** the kiosk keypad, code 1002 then PIN 9352, the green "Clocked out: Omar Khaled", then the
+  Payroll screen: next payroll Dec 07 - Dec 20, 32 people, gross $107,540, net $75,325, and the payslips
+  with hours and overtime.
+- **Careful:** the seed leaves Omar Khaled clocked in, so the kiosk clocks him out; that is the green
+  confirmation to expect. Someone who is not clocked in may have approved time off and be refused
+  (1010, Ziad Morsy, is one), so check the data before choosing a code.
+- **Kiosk note:** before the fix of 18 December the keypad could not find anyone, because every code
+  carries a letter and the lookup took the digits literally. The take needs a build from that fix on.
 
 ## ironpulse-demo.mp4 (25 s, 326 KB)
 
