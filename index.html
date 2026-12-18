@@ -48,7 +48,7 @@ nav ul a{padding:6px 2px;border-bottom:2px solid transparent;transition:.2s}nav 
 .pframe{position:relative;width:min(360px,84vw);margin:0 auto}
 .pframe:before{content:"";position:absolute;inset:-16px;border-radius:28px;background:linear-gradient(135deg,var(--p),var(--cy));transform:rotate(-4deg);opacity:.9}
 .pframe:after{content:"";position:absolute;right:-22px;bottom:-22px;width:110px;height:110px;border-radius:24px;background:linear-gradient(135deg,var(--o),#fdcb6e);transform:rotate(10deg);z-index:0}
-.pframe img{position:relative;z-index:1;width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:22px;border:6px solid #fff;background:#eee}
+.pframe img{position:relative;z-index:1;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:22px;border:6px solid #fff;background:#eee}
 .fchip{position:absolute;z-index:2;background:#fff;border-radius:14px;padding:9px 14px;font-weight:600;font-size:13.5px;box-shadow:0 12px 30px #18143022;animation:float 4s ease-in-out infinite}
 .fc1{left:-30px;bottom:44px}.fc2{right:-16px;top:30px;animation-delay:1.2s}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -294,14 +294,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   .hire{white-space:nowrap;padding:10px 14px}
 }
 .logo,.hire,nav ul a,.fbtn,.pfoot .plk,.ptable a,.pcard .anch{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
-.connect .cic,.fsoc a,.navtoggle{width:44px;height:44px;flex-shrink:0}
+.fsoc a,.navtoggle{width:44px;height:44px;flex-shrink:0}
 .navtoggle{display:none}
 .fbtn,.pfoot{font-size:14px}
-.fchip,.hstat span,.eyebrow,.chips span,.tcat,.pcat,.tags span,.psub,.fanline,.priv,.privnote,.etag,.cform label,.fstatus,.cin small,.fcopy,.scrolldown{font-size:14px}
+.eyebrow,.chips span,.tcat,.pcat,.tags span,.psub,.fanline,.priv,.privnote,.etag,.cform label,.fstatus,.cin small,.fcopy{font-size:14px}
 .cform input,.cform textarea{font-family:inherit;font-size:16px;min-height:44px}
 .bsend{min-height:44px;line-height:1.4;font-family:inherit;font-size:15px;font-weight:600}
-.scrolldown a{min-height:44px;min-width:44px;justify-content:center}
-.caret{width:auto}
 .ptable th{font-size:14px;letter-spacing:.025em}
 .ptable td,.ptable th,.privnote{overflow-wrap:anywhere;white-space:normal}
 .ptable a{vertical-align:middle}
@@ -333,9 +331,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(max-width:440px){
   nav .wrap{padding-inline:16px;gap:8px}
   .navtoggle{margin-right:0}
-  .connect{gap:12px}
-  .connect h5{flex-basis:100%}
-  .fc1{left:0}.fc2{right:0}
   .cform{padding:20px}
 }
 </style>
