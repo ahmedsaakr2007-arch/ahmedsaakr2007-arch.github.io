@@ -67,6 +67,15 @@ footer a{color:var(--p);font-weight:600}
 @font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/poppins-600.woff2) format('woff2')}
 @font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/poppins-700.woff2) format('woff2')}
 @font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/poppins-800.woff2) format('woff2')}
+
+/* long request bodies and endpoint strings wrap inside their own box rather than
+   widening the page; the content stays fully readable, nothing is clipped */
+pre,.ex,.ex li{max-width:100%;box-sizing:border-box}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.ex{min-width:0;overflow-wrap:anywhere}
+code{overflow-wrap:anywhere}
+ul,ol,li{min-width:0}
+@media (max-width:640px){.wrap{padding:0 16px}}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/">Ahmed<span>.</span>Sakr</a><a class="back" href="/">Back to the portfolio</a></div></header>
