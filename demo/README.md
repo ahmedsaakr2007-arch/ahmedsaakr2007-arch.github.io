@@ -41,3 +41,15 @@ ParcelWay, courier and parcel tracking. Source: `ahmedsaakr2007-arch/16-courier`
 - **Data state:** the seeded demo database, first run. No sign-in is needed for either half.
 - **Take:** the landing page, then "Show a demo parcel" (waybill PW4810929605, out for delivery, seven-stage bar and the tracking history), scroll the history, then "Open my account" and the dashboard for Rania Helmy: 9 on the way, 2 running late, COD EGP 3,400, unpaid EGP 1,465.37.
 - **Careful:** "Show a demo parcel" builds the waybill from the sample data on each click, so the number in a re-recording will differ from the one in the video.
+
+## servedesk-demo.mp4 (23 s, 499 KB)
+
+ServeDesk, IT service desk. Source: `ahmedsaakr2007-arch/11-it-helpdesk`.
+
+- **Data state:** the seeded demo database, first run. No sign-in.
+- **Take:** the landing page, then "I am an IT agent", then Ahmed Soliman's workspace: five tickets assigned, one SLA breached, the group queue with Take it buttons, then INC0000327, VPN says authentication failed, with its state buttons and fields.
+- **Careful:** the SLA column is the point of the shot; keep it in frame rather than scrolling past it.
+
+## Not recorded: ParkSense
+
+ParkSense signs in against a live Supabase project (`PS_SUPABASE_URL`, `PS_SUPABASE_ANON_KEY`). With neither, the sign-in screen says the service is unavailable and nothing behind it renders, so there is no demo to drive. A recording would need either real project keys or a change to the app to allow a local session, and neither belongs in a portfolio recording.
