@@ -364,7 +364,7 @@ html.strong .reveal,html.strong [data-reveal],html.strong [data-aos]{
 
 /* --- reveal on scroll ------------------------------------------------- */
 .js-motion .rv{transition:opacity var(--dur-reveal) var(--ease-out),transform var(--dur-reveal) var(--ease-out)}
-.js-motion [data-rise]{opacity:0;transform:translate3d(0,var(--rise),0);
+html.motion-armed [data-rise]:not(.in){opacity:0;transform:translate3d(0,var(--rise),0);
   transition:opacity var(--dur-reveal) var(--ease-out),transform var(--dur-reveal) var(--ease-out);
   transition-delay:calc(var(--i,0) * var(--stagger))}
 .js-motion [data-rise].in{opacity:1;transform:none}
@@ -428,23 +428,23 @@ body.dark .book form,body.dark #book form{background:#1B1815}
 }
 
 /* 2. masked line reveal */
-.js-motion .mline{display:block;overflow:hidden;padding-bottom:.08em}
-.js-motion .mline>.mline-in{display:block;transform:translate3d(0,115%,0);
+html.motion-armed .mline{display:block;overflow:hidden;padding-bottom:.08em}
+html.motion-armed .mline>.mline-in{display:block;transform:translate3d(0,115%,0);
   transition:transform var(--dur-mask) var(--ease-mask)}
-.js-motion .mline.in>.mline-in{transform:none}
+html.motion-armed .mline.in>.mline-in{transform:none}
 
 /* 3. image curtain */
-.js-motion .curtain img{clip-path:inset(0 0 0 100%);
+html.motion-armed .curtain img{clip-path:inset(0 0 0 100%);
   transition:clip-path var(--dur-curtain) var(--ease-mask)}
-.js-motion .curtain.in img{clip-path:inset(0)}
+html.motion-armed .curtain.in img{clip-path:inset(0)}
 
 /* 4. bigger staggered entrances */
-.js-motion [data-rise-strong]{opacity:0;
+html.motion-armed [data-rise-strong]:not(.in){opacity:0;
   transform:translate3d(0,var(--rise-strong),0) scale(.965);
   transition:opacity var(--dur-reveal-strong) var(--ease-out),
              transform var(--dur-reveal-strong) var(--ease-out);
   transition-delay:calc(var(--i,0) * var(--stagger-strong))}
-.js-motion [data-rise-strong].in{opacity:1;transform:none}
+html.motion-armed [data-rise-strong].in{opacity:1;transform:none}
 
 /* hero: parallax replaces the base settle animation */
 .js-motion .hero-media img{animation:none}
@@ -694,11 +694,20 @@ if(RM){
   document.querySelectorAll('.snum').forEach(function(e){io2.observe(e)});
 }
 const RMQ=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const words=["responsive websites","back-end systems","desktop apps","C++ tools","chat applications"],tw=document.getElementById('tw');let wi=0,ci=0,del=false;
+/* word-by-word: a pause only ever lands on a complete word */
+const words=["responsive websites","back-end systems","desktop apps","C++ tools","chat applications"],tw=document.getElementById('tw');
 if(!RMQ){
-(function tick(){const w=words[wi];ci+=del?-1:1;tw.textContent=w.slice(0,ci);let t=del?42:82;
-if(!del&&ci===w.length){t=1600;del=true}else if(del&&ci===0){del=false;wi=(wi+1)%words.length;t=350}
-setTimeout(tick,t)})();}
+  let wi=0,step=0,del=false;
+  (function tick(){
+    const parts=words[wi].split(' '),n=parts.length;
+    step=del?Math.max(step-1,0):Math.min(step+1,n);
+    tw.textContent=parts.slice(0,step).join(' ');
+    let t=del?140:300;
+    if(!del&&step===n){t=1600;del=true}
+    else if(del&&step===0){del=false;wi=(wi+1)%words.length;t=350}
+    setTimeout(tick,t);
+  })();
+}
 function filt(kind,f){const grid=document.getElementById(kind==='p'?'prows':'tgrid');
 grid.querySelectorAll('[data-c]').forEach(function(c){c.style.display=(f==='All'||c.dataset.c===f)?'':'none'})}
 document.querySelectorAll('.fbtn').forEach(function(b){b.onclick=function(){const k=b.dataset.kind;
@@ -852,6 +861,9 @@ document.getElementById('fstatus').textContent='Opening WhatsApp with your messa
     stagger(); curtains();
   }
   build();
+  /* only now is anything allowed to be hidden: a failure above leaves a complete page */
+  root.classList.add('motion-armed');
+  window.addEventListener('error', function () { root.classList.remove('motion-armed'); });
   var grid = d.getElementById('menuGrid');
   if (grid && window.MutationObserver) {
     new MutationObserver(function () { stagger(); curtains(); }).observe(grid, { childList: true });
