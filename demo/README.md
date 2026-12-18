@@ -33,3 +33,11 @@ IronPulse, gym management. Source: `ahmedsaakr2007-arch/IronPulse-Gym-Source-PyI
 - **Take:** login page → the owner account → dashboard (56 active members, this month's
   collections) → Check-in desk → type GM1002 → the green card and the new entry in
   Latest entries.
+
+## parcelway-demo.mp4 (25 s, 391 KB)
+
+ParcelWay, courier and parcel tracking. Source: `ahmedsaakr2007-arch/16-courier`.
+
+- **Data state:** the seeded demo database, first run. No sign-in is needed for either half.
+- **Take:** the landing page, then "Show a demo parcel" (waybill PW4810929605, out for delivery, seven-stage bar and the tracking history), scroll the history, then "Open my account" and the dashboard for Rania Helmy: 9 on the way, 2 running late, COD EGP 3,400, unpaid EGP 1,465.37.
+- **Careful:** "Show a demo parcel" builds the waybill from the sample data on each click, so the number in a re-recording will differ from the one in the video.
