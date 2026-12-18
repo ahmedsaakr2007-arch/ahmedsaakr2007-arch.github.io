@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; media-src 'self'; img-src 'self' data:; script-src 'none'; object-src 'none'; base-uri 'self';">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PawsCare demo | Ahmed Sakr</title>
+<meta name="description" content="PawsCare, Veterinary clinic and adoption: a 27 seconds recording of the real app running.">
+<link rel="canonical" href="https://ahmedsaakr2007-arch.github.io/demo/pawscare.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f6ff;--card:#fff;--ink:#181430;--mute:#55516e;--line:#e7e4f5;--p:#7c3aed}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+.top{border-bottom:1px solid var(--line);background:rgba(255,255,255,.7)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 22px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.15rem;text-decoration:none} .brand span{color:var(--p)}
+.back{font-size:.9rem;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:#fff}
+h1{font-size:clamp(1.7rem,3.6vw,2.3rem);margin:36px 0 6px;letter-spacing:-.02em}
+.meta{color:var(--mute);margin:0 0 22px}
+.player{background:#0f0d24;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+video{display:block;width:100%;height:auto;background:#0f0d24}
+.note{color:var(--mute);font-size:.94rem;margin:18px 0 0;max-width:70ch}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 40px;color:var(--mute);font-size:.9rem}
+footer a{color:var(--p);font-weight:600}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">Ahmed<span>.</span>Sakr</a><a class="back" href="../">Back to the portfolio</a></div></header>
+<main class="wrap">
+<h1>PawsCare</h1>
+<p class="meta">Veterinary clinic and adoption · 27 seconds, the real app running, no voice-over</p>
+<div class="player">
+<video controls preload="none" playsinline poster="pawscare-poster.jpg" width="1360" height="850">
+  <source src="pawscare-demo.mp4" type="video/mp4">
+  Your browser cannot play this video. <a href="pawscare-demo.mp4">Download the recording</a> instead.
+</video>
+</div>
+<p class="note">Recorded by driving the app itself: the clinic's day with the pets overdue a vaccine, then one pet's record with its visits and lab results. The recording starts where the app starts; the picture above is a frame from the middle of it.</p>
+</main>
+<footer><div class="wrap"><a href="../">Portfolio</a> · <a href="https://github.com/ahmedsaakr2007-arch">GitHub</a></div></footer>
+</body></html>
