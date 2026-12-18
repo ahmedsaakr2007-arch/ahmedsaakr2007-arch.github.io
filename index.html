@@ -248,7 +248,7 @@ nav ul a:hover{color:var(--ink);border-color:var(--ink)}
 .cform input:focus,.cform textarea:focus{border-color:var(--p)}
 .hire,.bsend{background:var(--p)}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-@media (max-width:780px){
+@media (max-width:930px){
   .ptablewrap{overflow:visible;padding:4px 10px}
   .ptable thead{display:none}
   .ptable,.ptable tbody,.ptable tr,.ptable td{display:block;width:auto}
@@ -292,6 +292,51 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 }
 @media(max-width:380px){
   .hire{white-space:nowrap;padding:10px 14px}
+}
+.logo,.hire,nav ul a,.fbtn,.pfoot .plk,.ptable a,.pcard .anch{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.connect .cic,.fsoc a,.navtoggle{width:44px;height:44px;flex-shrink:0}
+.navtoggle{display:none}
+.fbtn,.pfoot{font-size:14px}
+.fchip,.hstat span,.eyebrow,.chips span,.tcat,.pcat,.tags span,.psub,.fanline,.priv,.privnote,.etag,.cform label,.fstatus,.cin small,.fcopy,.scrolldown{font-size:14px}
+.cform input,.cform textarea{font-family:inherit;font-size:16px;min-height:44px}
+.bsend{min-height:44px;line-height:1.4;font-family:inherit;font-size:15px;font-weight:600}
+.scrolldown a{min-height:44px;min-width:44px;justify-content:center}
+.caret{width:auto}
+.ptable th{font-size:14px;letter-spacing:.025em}
+.ptable td,.ptable th,.privnote{overflow-wrap:anywhere;white-space:normal}
+.ptable a{vertical-align:middle}
+.ptable .rth.noimg{font-size:14px;width:100%;min-height:34px;height:auto;overflow-wrap:normal}
+.ptable .mono{font-size:14px}
+@media(min-width:931px){
+  .ptable{table-layout:fixed}
+  .ptable th:nth-child(1){width:76px}
+  .ptable th:nth-child(2){width:18%}
+  .ptable th:nth-child(3){width:11%;min-width:0}
+  .ptable th:nth-child(4){width:14%}
+  .ptable th:nth-child(6){width:18%}
+  .ptable td:nth-child(3){white-space:normal;min-width:0}
+}
+@media(max-width:930px){
+  .ptable td:nth-child(3),.ptable td:nth-child(4),.ptable td:nth-child(5),.ptable td:nth-child(6){font-size:14px;white-space:normal}
+  .ptable tr{grid-template-columns:56px minmax(0,1fr) auto}
+}
+@media(max-width:900px){
+  .navtoggle{display:inline-flex}
+  nav.navopen ul{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain}
+  nav.navopen ul a{display:flex;min-height:44px}
+  nav.navopen~#toTop{visibility:hidden}
+}
+@media(max-width:900px) and (max-height:520px) and (min-width:455px){
+  nav.navopen ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+  nav.navopen ul li:nth-child(2){border-top:0}
+}
+@media(max-width:440px){
+  nav .wrap{padding-inline:16px;gap:8px}
+  .navtoggle{margin-right:0}
+  .connect{gap:12px}
+  .connect h5{flex-basis:100%}
+  .fc1{left:0}.fc2{right:0}
+  .cform{padding:20px}
 }
 </style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}#loader{display:none!important}.snum{opacity:1!important}</style></noscript></head><body>
