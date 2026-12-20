@@ -677,8 +677,7 @@ header.bar .logo .mark{transition:font-size 240ms var(--ease-out)}
     [].slice.call(root.querySelectorAll('.snum')).forEach(function(el,i){
       if(vals[i]===undefined)return;
       el.setAttribute('data-n',vals[i]);
-      var cur=el.textContent.trim();
-      if(cur!==''&&cur!=='0')el.textContent=vals[i];
+      el.textContent=vals[i];
     });
   }
   setCounts(document.querySelector('.hstats'),[py,cpp,other,total]);
@@ -705,7 +704,9 @@ if(RM){
   document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')});
   document.getElementById('loader').classList.add('done');
 }else{
-  document.querySelectorAll('.snum').forEach(function(e){e.textContent='0'});
+  /* The real number stays in the HTML: the count-up overwrites it from 0 only
+     when it actually starts, so a page that never animates still shows the
+     true figure instead of a row of zeros. */
   document.querySelectorAll('.snum').forEach(function(e){io2.observe(e)});
 }
 const RMQ=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
