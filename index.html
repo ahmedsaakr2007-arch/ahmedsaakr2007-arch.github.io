@@ -143,6 +143,9 @@ section{padding:96px 0 0;scroll-margin-top:72px;position:relative}
 .pcase{font-size:14.5px;color:var(--mute);margin:0 0 8px}
 .pcase b{color:var(--ink);font-weight:600}
 .pbody p.pdesc{font-size:15.5px;line-height:1.6;color:var(--mute);margin:0 0 16px;flex:1}
+/* one card per project at every width: the image is the head of the card and never a block of its own */
+.pcard>.pmedia{order:1;border:0;border-radius:0;margin:0}
+.pcard>.pbody{order:2;border:0;border-radius:0;margin:0}
 .fanline{font-size:13px;font-weight:600;color:#9a3412;background:#ffedd5;border-radius:10px;padding:8px 12px;margin:0 0 12px}
 .pcat.fan{top:auto;bottom:12px;left:12px;background:#181430ee;color:#fff}
 .anch{color:inherit}
