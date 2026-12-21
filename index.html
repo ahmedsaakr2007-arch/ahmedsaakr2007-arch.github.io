@@ -453,6 +453,14 @@ html.motion-armed [data-rise-strong].in{opacity:1;transform:none}
 /* hero: parallax replaces the base settle animation */
 .js-motion .hero-media img{animation:none}
 
+/* hero card: the card carries the entrance, the photograph inside it never moves.
+   The photograph is placed once and stays placed: no slide, pan, parallax, zoom or wipe. */
+html.motion-armed .hero .pframe{opacity:0!important;transform:translate3d(0,26px,0)!important;
+  transition:opacity 460ms var(--ease-out),transform 540ms var(--ease-out)!important}
+html.motion-armed .hero .pframe.in{opacity:1!important;transform:none!important}
+html.motion-armed .hero .pframe img{animation:none!important;transform:none!important;
+  clip-path:none!important;transition:none!important}
+
 /* 6. header shrinks and gains its shadow on scroll */
 header.bar nav{transition:height 240ms var(--ease-out)}
 header.bar.stuck nav{height:52px}
@@ -769,7 +777,7 @@ document.getElementById('fstatus').textContent='Opening WhatsApp with your messa
   document.addEventListener('click',function(e){if(btn.getAttribute('aria-expanded')==='true'&&!nav.contains(e.target))setOpen(false)});
   window.addEventListener('resize',function(){if(window.innerWidth>900)setOpen(false)});
 })();
-</script><script>window.HOUSE_MOTION={curtains:'.pframe img'};</script>
+</script><script>window.HOUSE_MOTION={curtains:'#no-image-curtain'};</script>
 <script>
 /* HOUSE STANDARD v1 - strong motion tier. Runs before house.js; house.js stands down. */
 (function () {
