@@ -528,7 +528,7 @@ html{scroll-padding-top:74px}
 <span class="badge-work"><i></i>Available for Work</span>
 <h1 class="hero-name"><span class="w1"><span style="animation-delay:0ms">A</span><span style="animation-delay:55ms">h</span><span style="animation-delay:110ms">m</span><span style="animation-delay:165ms">e</span><span style="animation-delay:220ms">d</span></span> <span class="w2"><span style="animation-delay:275ms">S</span><span style="animation-delay:330ms">a</span><span style="animation-delay:385ms">k</span><span style="animation-delay:440ms">r</span></span></h1>
 <p class="role">Software Developer</p>
-<p class="pitch">I build modern, responsive and high-performance websites, Python back-end systems, desktop apps and C++ tools with clean code and attention to every detail.</p>
+<p class="pitch">I build websites, web systems and desktop apps that work.</p>
 <h3 class="typed"><span class="t1">Creating:</span> <span class="t2" id="tw">responsive websites</span><span class="caret">|</span></h3>
 <div class="hbtns"><a class="btn pr" href="#projects">See the work</a><a class="btn ol" href="https://wa.me/201023596890?text=Hi%20Ahmed%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">Hire Me</a></div>
 <p class="expline reveal">4+ years building and shipping software.</p>
@@ -687,7 +687,7 @@ html{scroll-padding-top:74px}
   var rows=[].slice.call(document.querySelectorAll('#prows tr'));
   function txt(el,i){var c=el.children[i];return c?c.textContent.trim():''}
   var py=0,cpp=0;
-  rows.forEach(function(tr){var l=txt(tr,2);if(/Python/.test(l))py++;if(/C\+\+/.test(l))cpp++;});
+  rows.forEach(function(tr){var cells=[].slice.call(tr.children).filter(function(td){return !td.classList.contains('rthumb');});var l=cells[2]?cells[2].textContent.trim():'';if(/Python/.test(l))py++;if(/C\+\+/.test(l))cpp++;});
   var total=rows.length,other=Math.max(0,total-py-cpp);
   var src={},demo={};
   function scan(el,pid){
