@@ -163,4 +163,5 @@ const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const
 document.querySelectorAll('.stat b').forEach(e=>io2.observe(e));
 const words=["responsive websites","back-end systems","desktop apps","C++ tools","chat applications"],tw=document.getElementById('tw');let wi=0,ci=0,del=false;
 (function tick(){const w=words[wi];ci+=del?-1:1;tw.textContent=w.slice(0,ci);let t=del?45:85;if(!del&&ci===w.length){t=1600;del=true}else if(del&&ci===0){del=false;wi=(wi+1)%words.length;t=350}setTimeout(tick,t)})();
-</script></body></html>
+</script><script src="/header-scroll.js" defer></script>
+</body></html>
